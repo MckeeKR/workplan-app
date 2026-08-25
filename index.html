@@ -1,0 +1,3119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#005596">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="작업계획서">
+<meta name="description" content="차량계 건설기계 작업계획서 - 안전보건규칙 제38조">
+<link rel="manifest" href="manifest.json">
+<title>차량계 건설기계 작업계획서</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;-webkit-tap-highlight-color:transparent;}
+body{font-family:-apple-system,'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#EFF6FB;color:#1a1a1a;}
+
+/* ── 화면 전환 ── */
+.screen{display:none;min-height:100vh;padding-bottom:env(safe-area-inset-bottom);}
+.screen.active{display:block;}
+
+/* ── 공통 컴포넌트 ── */
+.page-wrap{max-width:480px;margin:0 auto;padding:16px 16px 32px;}
+.sec{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:20px;margin-bottom:14px;}
+.sec-title{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid #efefef;}
+.sec-icon{width:28px;height:28px;border-radius:8px;background:#E8F4FB;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.f:last-child{margin-bottom:0;}
+.f label{font-size:13px;font-weight:600;color:#555;}
+input[type=text],input[type=tel],input[type=date],input[type=time],input[type=number],select,textarea{
+  font-size:16px;font-family:inherit;
+  border:1.5px solid #ddd;border-radius:10px;
+  padding:14px 13px;background:#fff;color:#1a1a1a;
+  width:100%;min-height:52px;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .15s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#005596;box-shadow:0 0 0 3px rgba(0,85,150,.1);}
+input[readonly]{background:#f8f8f8;color:#666;}
+textarea{min-height:90px;resize:vertical;}
+.ci{display:flex;align-items:center;gap:13px;padding:15px 14px;border:1.5px solid #e8e8e8;border-radius:10px;cursor:pointer;margin-bottom:10px;min-height:54px;transition:all .12s;}
+.ci:last-child{margin-bottom:0;}
+.ci.on{background:#E8F4FB;border-color:#005596;}
+.ci input[type=checkbox]{width:22px;height:22px;accent-color:#005596;flex-shrink:0;}
+.ci span{font-size:15px;color:#1a1a1a;}
+.btn{width:100%;padding:16px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;
+  border:none;background:#005596;color:#fff;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:56px;margin-bottom:10px;transition:background .12s;
+  -webkit-tap-highlight-color:transparent;}
+.btn:last-child{margin-bottom:0;}
+.btn:active{background:#003F72;transform:scale(.98);}
+.btn-outline{background:#fff;color:#005596;border:1.5px solid #005596;}
+.btn-outline:active{background:#E8F4FB;}
+.btn-ghost{background:transparent;color:#888;border:1.5px solid #e8e8e8;}
+.btn-ghost:active{background:#f5f5f5;}
+.btn-back{width:auto;min-width:52px;padding:12px 14px;min-height:50px;border-radius:10px;font-size:15px;margin-bottom:0;}
+.nav-row{display:flex;gap:10px;margin-top:14px;}
+.nav-row .btn{margin-bottom:0;}
+.divider{height:1px;background:#efefef;margin:14px 0;}
+.sub-label{font-size:13px;font-weight:600;color:#666;margin-bottom:10px;}
+.tag{display:inline-flex;align-items:center;font-size:12px;padding:4px 10px;border-radius:100px;background:#E8F4FB;color:#003F72;border:1px solid #7BBEDD;margin:2px;}
+
+/* ── 진행바 & 스텝 ── */
+.prog{height:4px;background:#efefef;border-radius:2px;margin-bottom:16px;overflow:hidden;}
+.prog-fill{height:100%;background:#005596;border-radius:2px;transition:width .3s;}
+.ob-steps{display:flex;gap:6px;margin-bottom:16px;}
+.ob-step{flex:1;padding:9px 4px;text-align:center;font-size:12px;color:#999;border:1px solid #e8e8e8;border-radius:8px;}
+.ob-step.active{background:#E8F4FB;border-color:#7BBEDD;color:#003F72;font-weight:600;}
+.ob-step.done{background:#f5f5f5;}
+.step-bar{display:flex;border:1px solid #e8e8e8;border-radius:12px;margin-bottom:14px;overflow:hidden;}
+.step-item{flex:1;padding:9px 3px;text-align:center;font-size:10px;color:#999;border-right:1px solid #e8e8e8;cursor:pointer;line-height:1.3;}
+.step-item:last-child{border-right:none;}
+.step-item .sn{display:block;font-size:9px;margin-bottom:1px;opacity:.6;}
+.step-item.active{background:#005596;color:#fff;}
+.step-item.active .sn{opacity:.8;}
+.step-item.done{background:#E8F4FB;color:#003F72;}
+
+/* ── 장비 카드 ── */
+.eq-card{border:1px solid #e8e8e8;border-radius:12px;margin-top:12px;overflow:hidden;}
+.eq-head{background:#E8F4FB;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;}
+.eq-head-left{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#003F72;}
+.eq-badge{font-size:11px;color:#0077BB;background:#fff;border-radius:100px;padding:3px 10px;border:1px solid #7BBEDD;}
+.eq-body{padding:16px;}
+.insp-row{padding:12px 0;border-bottom:1px solid #efefef;display:flex;flex-direction:column;gap:8px;}
+.insp-row:last-child{border-bottom:none;}
+.insp-lbl{font-size:14px;color:#1a1a1a;font-weight:500;}
+.insp-ctrl{display:flex;gap:8px;}
+.insp-sel{flex:0 0 auto;width:100px;min-height:46px;font-size:14px;padding:10px 8px;}
+.insp-note{flex:1;min-height:46px;font-size:14px;padding:10px 8px;}
+
+/* ── 건설기계 작업안전 점검 체크리스트 ── */
+.insp-doc-card{border:1.5px solid #e8e8e8;border-radius:14px;padding:16px;margin-bottom:14px;}
+.insp-doc-title{font-size:15px;font-weight:700;color:#003F72;margin-bottom:10px;}
+.hazard-doc-card{border:1.5px solid #e8e8e8;border-radius:14px;padding:16px;margin-bottom:14px;}
+.hazard-doc-title{font-size:15px;font-weight:700;color:#003F72;margin-bottom:10px;}
+.route-doc-card{border:1.5px solid #e8e8e8;border-radius:14px;padding:16px;margin-bottom:14px;}
+.route-doc-title{font-size:15px;font-weight:700;color:#003F72;margin-bottom:10px;}
+.seq-doc-card{border:1.5px solid #e8e8e8;border-radius:14px;padding:16px;margin-bottom:14px;}
+.seq-doc-title{font-size:15px;font-weight:700;color:#003F72;margin-bottom:10px;}
+.insp-doc-actions{display:flex;gap:8px;margin-bottom:10px;}
+.insp-doc-actions .btn{flex:1;margin-bottom:0;font-size:13px;min-height:46px;padding:0 8px;}
+.insp-summary{background:#f7f9f4;border-radius:10px;padding:10px 12px;font-size:13px;color:#555;display:flex;justify-content:space-between;align-items:center;}
+.insp-summary strong{color:#005596;}
+.insp-item{border-bottom:1px solid #f0f0f0;padding:12px 0;}
+.insp-item:last-child{border-bottom:none;}
+.insp-item-grp{font-size:11px;color:#7BBEDD;font-weight:700;margin-bottom:4px;}
+.insp-item-text{font-size:13px;color:#1a1a1a;line-height:1.5;margin-bottom:8px;white-space:pre-line;}
+.insp-item-btns{display:flex;gap:8px;}
+.insp-btn{flex:1;min-height:42px;border-radius:8px;border:1.5px solid #ddd;background:#fafafa;color:#888;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .12s;}
+.insp-btn.ok.active{background:#E8F4FB;border-color:#005596;color:#003F72;}
+.insp-btn.bad.active{background:#FDECEC;border-color:#D9534F;color:#B23B36;}
+.insp-item-note{display:none;margin-top:8px;}
+.insp-item-note input{width:100%;font-size:13px;border:1.5px solid #D9534F;border-radius:8px;padding:10px 12px;background:#fff8f8;}
+
+/* ── 빈 힌트 ── */
+.empty-hint{text-align:center;padding:28px 16px;color:#aaa;font-size:14px;
+  border:1.5px dashed #ddd;border-radius:12px;margin-top:12px;}
+.empty-hint .eh-icon{font-size:36px;margin-bottom:10px;}
+
+/* ── 정보 행 ── */
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #efefef;font-size:14px;}
+.info-row:last-child{border-bottom:none;}
+.info-lbl{color:#666;}
+.info-val{font-weight:600;color:#1a1a1a;text-align:right;max-width:58%;}
+
+/* ── 서명 박스 ── */
+.sign-box{border:1.5px solid #e8e8e8;border-radius:12px;padding:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:86px;cursor:pointer;gap:6px;color:#aaa;font-size:14px;margin-bottom:10px;
+  transition:all .12s;}
+.sign-box:active{background:#f5f5f5;}
+.sign-box.signed{background:#E8F4FB;border-color:#005596;color:#003F72;}
+
+/* ── 서명 카드 (이름 + 서명버튼) ── */
+.sign-card{border:1.5px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:12px;}
+.sign-row{display:flex;gap:10px;align-items:flex-end;}
+.sign-btn{flex:0 0 64px;height:52px;border:1.5px solid #ddd;border-radius:10px;background:#fafafa;color:#999;font-size:12px;line-height:1.3;cursor:pointer;font-family:inherit;transition:all .15s;}
+.sign-btn:active{background:#f0f0f0;}
+.sign-btn.signed{border-color:#005596;background:#E8F4FB;color:#003F72;font-weight:600;}
+
+/* ── 서명 모달 ── */
+.sign-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9998;align-items:center;justify-content:center;}
+.sign-modal.open{display:flex;}
+.sign-modal-box{background:#fff;border-radius:16px;padding:16px;width:92%;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,0.2);}
+.sign-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.sign-modal-canvas-wrap{border:1.5px solid #005596;border-radius:10px;overflow:hidden;background:#fff;}
+#sign-modal-canvas{width:100%;height:140px;display:block;touch-action:none;background:#fff;}
+
+/* ── 알림 박스 ── */
+.info-note{background:#f0f7ff;border:1px solid #b3d4f5;border-radius:10px;padding:13px;font-size:13px;color:#1a5276;margin-bottom:14px;line-height:1.6;}
+.warn-box{background:#fff8ec;border:1px solid #f5c96e;border-radius:10px;padding:13px;font-size:13px;color:#7d4e00;margin-bottom:14px;line-height:1.6;}
+.hint-box{background:#e8f4fb;border:1px solid #7BBEDD;border-radius:10px;padding:13px;font-size:13px;color:#003F72;margin-bottom:14px;line-height:1.7;}
+
+/* ── 스플래시 ── */
+.splash-icon{width:88px;height:88px;border-radius:24px;background:linear-gradient(135deg,#005596,#00B9ED);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:42px;box-shadow:0 8px 24px rgba(0,85,150,0.25);}
+.splash-meta{font-size:12px;color:#aaa;text-align:center;margin-top:12px;padding-bottom:8px;}
+
+/* ── K-water 헤더 스트라이프 ── */
+.kwater-header{height:5px;background:linear-gradient(90deg,#005596 0%,#00B9ED 60%,#FF9933 100%);}
+
+/* ── 순서 블록 ── */
+.seq-block{border:1px solid #e8e8e8;border-radius:10px;padding:14px;margin-bottom:10px;}
+.seq-num{font-size:13px;font-weight:600;color:#005596;margin-bottom:10px;}
+
+/* ── 인쇄 스타일 ── */
+#print-area{display:none;}
+@media print{
+  body>*{display:none!important;}
+  #print-area{display:block!important;position:static!important;}
+  @page{size:A4;margin:12mm 15mm;}
+}
+#print-area{
+  font-family:-apple-system,'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:9pt;color:#000;background:#fff;
+}
+/* 외곽 박스 */
+#print-area .outer-box{border:1.5pt solid #000;padding:8pt 10pt;margin-bottom:8pt;}
+/* 제목 영역 */
+#print-area .doc-title-wrap{margin-bottom:8pt;}
+#print-area .doc-title{font-size:18pt;font-weight:900;text-align:center;letter-spacing:2px;margin-bottom:3pt;}
+#print-area .doc-sub{font-size:9pt;text-align:center;color:#333;margin-bottom:6pt;}
+/* 작성일+결재란 가로 배치 */
+#print-area .header-row{display:flex;gap:12pt;margin-bottom:8pt;align-items:flex-start;}
+#print-area .date-block table{border-collapse:collapse;font-size:8.5pt;}
+#print-area .date-block td,#print-area .date-block th{border:1pt solid #000;padding:3pt 8pt;white-space:nowrap;}
+#print-area .date-block th{background:#f5f5f5;font-weight:700;}
+#print-area .approval-block{flex:1;}
+#print-area .approval-block table{border-collapse:collapse;width:100%;font-size:8.5pt;}
+#print-area .approval-block th,#print-area .approval-block td{border:1pt solid #000;padding:3pt 6pt;text-align:center;}
+#print-area .approval-block th{background:#f5f5f5;font-weight:700;}
+#print-area .approval-block .alabel{font-weight:700;background:#ebebeb;}
+/* 섹션 제목 */
+#print-area .sec-h{font-size:11pt;font-weight:700;margin:7pt 0 3pt;}
+/* 공통 테이블 */
+#print-area table{width:100%;border-collapse:collapse;margin-bottom:5pt;font-size:8.5pt;}
+#print-area table th{font-weight:700;padding:3.5pt 5pt;border:1pt solid #000;background:#f5f5f5;vertical-align:middle;text-align:center;}
+#print-area table td{padding:3.5pt 5pt;border:1pt solid #000;vertical-align:middle;}
+#print-area .tl{text-align:left;}
+/* 인원 테이블 */
+#print-area .grp{background:#ebebeb;font-weight:700;text-align:center;width:38pt;}
+#print-area .lbl{background:#f5f5f5;font-weight:700;text-align:center;width:45pt;}
+/* 방호장치 */
+#print-area .hd-item{text-align:left;width:45%;}
+#print-area .hd-st{text-align:left;}
+/* 재해유형 */
+#print-area .hz-grp{background:#f5f5f5;font-weight:700;text-align:center;}
+/* 지반 상태 */
+#print-area .gnd-grp{background:#ebebeb;font-weight:700;text-align:center;width:12%;}
+#print-area .gnd-lbl{background:#f5f5f5;font-weight:700;width:16%;}
+/* 작업순서 */
+#print-area .seq-no{text-align:center;width:18pt;background:#f5f5f5;font-weight:700;}
+/* 점검표 */
+#print-area .insp-grp{background:#ebebeb;font-weight:700;text-align:center;width:55pt;}
+#print-area .insp-chk{text-align:center;width:28pt;}
+#print-area .insp-ac{width:60pt;}
+/* 서명 */
+#print-area .sign-table td{height:30pt;text-align:center;vertical-align:middle;font-size:9pt;font-weight:700;}
+/* 하단 */
+#print-area .footer-line{margin-top:5pt;padding-top:4pt;border-top:1pt solid #ccc;font-size:7pt;color:#888;text-align:center;}
+/* 페이지 구분선 */
+#print-area .page-break{page-break-before:always;padding-top:4pt;}
+</style>
+</head>
+<body>
+
+<!-- ════════════ SPLASH ════════════ -->
+<div id="sc-splash" class="screen active">
+<div class="kwater-header"></div>
+
+<div class="page-wrap">
+  <div style="text-align:center;padding:40px 0 28px;">
+    <div class="splash-icon">💧</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#00B9ED;margin-bottom:6px;">K-water 한국수자원공사</div>
+    <div style="font-size:22px;font-weight:700;margin-bottom:4px;line-height:1.3;color:#003F72;">차량계 건설기계<br>작업계획서</div>
+    <div style="font-size:13px;color:#0077BB;margin-bottom:28px;">안전보건규칙 제38조 기준</div>
+    <button class="btn" style="font-size:17px;min-height:60px;background:linear-gradient(135deg,#005596,#00B9ED);" onclick="onStart()">▶ 작업 시작</button>
+    <button class="btn btn-outline" style="margin-top:10px;" onclick="onPreset()">📂 회사 정보 불러오기</button>
+    <button class="btn btn-outline" style="margin-top:10px;border-color:#00B9ED;color:#005596;" onclick="document.getElementById('wp-file-input').click()">📋 작업계획서 이어쓰기</button>
+    <input type="file" id="wp-file-input" accept=".vcwp" style="display:none;" onchange="loadWorkplanFile(event)">
+    <button class="btn btn-ghost" onclick="goEdit()">⚙️ 회사 정보 등록/수정</button>
+  </div>
+  <div class="splash-meta" id="splash-meta"></div>
+</div>
+</div>
+
+<!-- ════════════ ONBOARD ════════════ -->
+<div id="sc-onboard" class="screen">
+<div class="kwater-header"></div>
+
+<div class="page-wrap">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <button class="btn btn-ghost btn-back" onclick="showSc('sc-splash')">←</button>
+    <span style="font-size:16px;font-weight:600;" id="ob-title">업체 정보 등록</span>
+  </div>
+  <div style="background:#E8F4FB;border:1px solid #7BBEDD;border-radius:10px;padding:12px 14px;font-size:13px;color:#003F72;margin-bottom:16px;line-height:1.6;">
+    🔒 개인정보는 외부로 공유되지 않으며, 계약 해지 시 보유하고 있는 개인정보는 즉시 파기됩니다.
+  </div>
+  <div class="prog"><div class="prog-fill" id="ob-prog" style="width:33%"></div></div>
+  <div class="ob-steps"><div class="ob-step active" id="ost0">업체 정보</div><div class="ob-step" id="ost1">인원 현황</div><div class="ob-step" id="ost2">장비 제원</div></div>
+
+  <div id="ob0">
+    <div class="sec"><div class="sec-title"><span class="sec-icon">🏢</span>업체 기본 정보</div>
+      <div class="f"><label>업체명 *</label><input type="text" id="bizName" placeholder="○○토건(주)"></div>
+      <div class="f"><label>업체 주소</label><input type="text" id="bizAddr" placeholder="부산시 ○○구 ○○로 000"></div>
+      <div class="f"><label>대표자명</label><input type="text" id="bizCeo" placeholder="홍길동"></div>
+      <div class="f"><label>사업자등록번호</label><input type="text" id="bizNo" placeholder="000-00-00000"></div>
+      <div class="f"><label>안전 담당자</label><input type="text" id="safetyMgr" placeholder="성명"></div>
+      <div class="f"><label>안전 담당자 연락처</label><input type="tel" id="safetyTel" placeholder="010-0000-0000"></div>
+    </div>
+    <div class="nav-row"><button class="btn" onclick="obNext(0)">다음 →</button></div>
+  </div>
+
+  <div id="ob1" style="display:none;">
+    <div class="sec">
+      <div class="sec-title"><span class="sec-icon">👥</span>인원 현황</div>
+      <div style="font-size:13px;color:#888;margin-bottom:14px;line-height:1.6;">
+        회사 전체 인원을 등록하세요.<br>
+        <span style="color:#005596;font-weight:600;">작업계획서 작성 시 이름을 선택하면 해당 정보가 자동으로 채워집니다.</span>
+      </div>
+      <div id="ob-members-wrap"></div>
+      <button class="btn btn-outline" style="margin-top:4px;" onclick="addMember()">+ 인원 추가</button>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-back" onclick="obPrev(1)">←</button>
+      <button class="btn" onclick="obNext(1)">다음 →</button>
+    </div>
+  </div>
+
+  <div id="ob2" style="display:none;">
+    <div class="sec">
+      <div class="sec-title"><span class="sec-icon">🏗️</span>보유 건설기계</div>
+      <div style="font-size:13px;color:#888;margin-bottom:14px;line-height:1.6;">
+        보유한 장비를 대수만큼 추가하세요.<br>
+        <span style="color:#005596;font-weight:600;">작업계획서 작성 시 장비명을 선택하면 제원이 자동으로 채워집니다.</span>
+      </div>
+      <div id="ob-eq-list"></div>
+      <button class="btn btn-outline" style="margin-top:4px;" onclick="addEquipment()">+ 장비 추가</button>
+    </div>
+    <div class="nav-row" style="margin-top:14px;">
+      <button class="btn btn-ghost btn-back" onclick="obPrev(2)">←</button>
+      <button class="btn" id="save-btn" onclick="obFinish()">💾 저장 완료</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ PRESET VIEW ════════════ -->
+<div id="sc-preset" class="screen">
+<div class="kwater-header"></div>
+
+<div class="page-wrap">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <button class="btn btn-ghost btn-back" onclick="showSc('sc-splash')">←</button>
+    <span style="font-size:16px;font-weight:600;">저장된 회사 정보</span>
+  </div>
+  <div id="preset-wrap"></div>
+  <button class="btn btn-outline" style="margin-top:4px;" onclick="goEdit()">✏️ 회사 정보 수정하기</button>
+</div>
+</div>
+
+<!-- ════════════ WORK (5-STEP) ════════════ -->
+<div id="sc-work" class="screen">
+<div class="kwater-header"></div>
+
+<div class="page-wrap">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+    <button class="btn btn-ghost btn-back" onclick="showSc('sc-splash')">🏠</button>
+    <span style="font-size:15px;font-weight:600;flex:1;">작업계획서 작성</span>
+    <button onclick="saveWorkplanFile()" style="background:none;border:1.5px solid #005596;color:#005596;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">💾 저장</button>
+  </div>
+  <div class="prog"><div class="prog-fill" id="work-prog" style="width:25%"></div></div>
+  <div class="step-bar">
+    <div class="step-item active" onclick="goStep(0)"><span class="sn">STEP1</span>기본정보</div>
+    <div class="step-item" onclick="goStep(1)"><span class="sn">STEP2</span>장비/인원</div>
+    <div class="step-item" onclick="goStep(2)"><span class="sn">STEP3</span>안전점검</div>
+    <div class="step-item" onclick="goStep(3)"><span class="sn">STEP4</span>결재/서명</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div id="ws0">
+    <div class="sec"><div class="sec-title"><span class="sec-icon">📋</span>기본 정보</div>
+      <div class="f"><label>공사명</label><input type="text" id="w-proj" placeholder="○○광역상수도 건설공사"></div>
+      <div class="f"><label>발행번호</label><input type="text" id="w-docno" placeholder="OO-OO과-1"></div>
+      <div class="f"><label>도급인 (원청)</label><input type="text" id="w-contractor" placeholder="○○건설(주)"></div>
+      <div class="f"><label>수급인 (하청)</label><input type="text" id="w-subcon" readonly></div>
+      <div class="f"><label>작업 시작일</label><input type="date" id="w-sdate"></div>
+      <div class="f"><label>작업 종료일</label><input type="date" id="w-edate"></div>
+      <div class="f"><label>작업 시작시간</label><input type="time" id="w-stime" value="08:00"></div>
+      <div class="f"><label>작업 종료시간</label><input type="time" id="w-etime" value="17:00"></div>
+      <div class="f"><label>작업 장소</label><input type="text" id="w-loc" placeholder="OO취수장 OO구역"></div>
+    </div>
+    <div class="sec"><div class="sec-title"><span class="sec-icon">📍</span>작업 개요</div>
+      <div class="f"><label>작업명</label><input type="text" id="w-wname" placeholder="취수장비 교체 및 운반"></div>
+      <div class="f"><label>세부 작업 내용</label><textarea id="w-wdesc" placeholder="차량계 건설기계를 사용한 작업 내용, 작업순서 등 구체적으로 기재"></textarea></div>
+    </div>
+    <div class="nav-row"><button class="btn" onclick="goStep(1)">다음 →</button></div>
+  </div>
+
+  <!-- STEP 2: 장비제원 + 투입인원 (장비별) -->
+  <div id="ws1" style="display:none;">
+    <div class="sec">
+      <div class="sec-title"><span class="sec-icon">🏗️</span>건설기계 종류 선택 <span style="font-size:12px;font-weight:400;color:#005596;">(회사 정보 자동 입력)</span></div>
+      <div class="sub-label" style="background:#E8F4FB;border-radius:8px;padding:10px 12px;color:#003F72;margin-bottom:12px;">
+        📋 장비를 선택하면 제원이 자동으로 채워지고, 그 장비를 운전·유도·지휘할 인원을 바로 아래에서 지정할 수 있습니다.
+      </div>
+      <div id="weq-row-list"></div>
+      <button class="btn btn-outline" style="margin-top:4px;" onclick="addWeqRow()">+ 장비 추가</button>
+    </div>
+    <div class="sec" style="margin-top:14px;"><div class="sec-title"><span class="sec-icon">🗺️</span>작업장소 지형·지반 상태</div>
+      <div class="sub-label">지하매설물 조사</div>
+      <div style="font-size:13px;color:#888;margin-bottom:10px;">☑ 해당 선택 시 조치사항 입력란이 표시됩니다. 미선택 시 출력물에 '미해당'으로 자동 표시됩니다.</div>
+      <label class="ci" id="wug1"><input type="checkbox" onchange="ugToggle('wug1','wug1-note')"><span>도시가스</span></label>
+      <div id="wug1-note" style="display:none;margin-bottom:10px;"><input type="text" id="wug1-txt" placeholder="조치사항을 기재해 주세요 (예: 사전 확인 완료, 이설 조치 등)" style="font-size:16px;border:1.5px solid #005596;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#f9fff5;"></div>
+      <label class="ci" id="wug2"><input type="checkbox" onchange="ugToggle('wug2','wug2-note')"><span>통신선</span></label>
+      <div id="wug2-note" style="display:none;margin-bottom:10px;"><input type="text" id="wug2-txt" placeholder="조치사항을 기재해 주세요 (예: 통신사 확인 완료, 방호 조치 등)" style="font-size:16px;border:1.5px solid #005596;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#f9fff5;"></div>
+      <label class="ci" id="wug3"><input type="checkbox" onchange="ugToggle('wug3','wug3-note')"><span>전기</span></label>
+      <div id="wug3-note" style="display:none;margin-bottom:10px;"><input type="text" id="wug3-txt" placeholder="조치사항을 기재해 주세요 (예: 한전 협의 완료, 가공전선 이격 확인 등)" style="font-size:16px;border:1.5px solid #005596;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#f9fff5;"></div>
+      <label class="ci" id="wug4"><input type="checkbox" onchange="ugToggle('wug4','wug4-note')"><span>상하수도</span></label>
+      <div id="wug4-note" style="display:none;margin-bottom:10px;"><input type="text" id="wug4-txt" placeholder="조치사항을 기재해 주세요 (예: 지자체 확인 완료, 단수 조치 등)" style="font-size:16px;border:1.5px solid #005596;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#f9fff5;"></div>
+      <label class="ci" id="wug5"><input type="checkbox" onchange="ugToggle('wug5','wug5-note')"><span>기타</span></label>
+      <div id="wug5-note" style="display:none;margin-bottom:10px;"><input type="text" id="wug5-txt" placeholder="매설물 종류 및 조치사항을 기재해 주세요" style="font-size:16px;border:1.5px solid #005596;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#f9fff5;"></div>
+      <div class="divider"></div>
+      <div class="sub-label">작업장소 지형 및 지반 상태</div>
+      <div class="f"><label>지반 종류</label><select id="w-ground-type"><option value="">선택</option><option>모래/일반 흙</option><option>연암</option><option>경암</option><option>기타</option></select></div>
+      <label class="ci" id="wgs1"><input type="checkbox" onchange="tci('wgs1')"><span>견고</span></label>
+      <label class="ci" id="wgs2"><input type="checkbox" onchange="tci('wgs2')"><span>연약</span></label>
+      <label class="ci" id="wgs3"><input type="checkbox" onchange="tci('wgs3')"><span>동결</span></label>
+      <div class="f" style="margin-top:10px;"><label>특이사항</label><input type="text" id="w-ground-note" placeholder="특이사항 기재"></div>
+      <div class="divider"></div>
+      <div class="sub-label">지하수위 등 함수 상태</div>
+      <label class="ci" id="wgw1"><input type="checkbox" onchange="tci('wgw1')"><span>양호</span></label>
+      <label class="ci" id="wgw2"><input type="checkbox" onchange="tci('wgw2')"><span>불량</span></label>
+      <div class="f"><label>불량 시 조치내용</label><input type="text" id="w-ground-water" placeholder="조치내용 기재"></div>
+      <div class="divider"></div>
+      <div class="f"><label>필요 지내력 / 작업장소 지내력</label><input type="text" id="w-bearing" placeholder="예) 15tf/m² / 20tf/m²"></div>
+      <div class="divider"></div>
+      <div class="sub-label">지반 보강방법</div>
+      <label class="ci" id="wgf1"><input type="checkbox" onchange="tci('wgf1')"><span>철판설치</span></label>
+      <label class="ci" id="wgf2"><input type="checkbox" onchange="tci('wgf2')"><span>지반개량</span></label>
+      <label class="ci" id="wgf3"><input type="checkbox" onchange="tci('wgf3')"><span>양질토사</span></label>
+      <label class="ci" id="wgf4"><input type="checkbox" onchange="tci('wgf4')"><span>성토</span></label>
+      <label class="ci" id="wgf5"><input type="checkbox" onchange="tci('wgf5')"><span>기타</span></label>
+      <div class="divider"></div>
+      <div class="sub-label">작업반경 내 출입금지 조치</div>
+      <label class="ci" id="wac1"><input type="checkbox" onchange="tci('wac1')"><span>유도자</span></label>
+      <label class="ci" id="wac2"><input type="checkbox" onchange="tci('wac2')"><span>접근방지 로프</span></label>
+      <label class="ci" id="wac3"><input type="checkbox" onchange="tci('wac3')"><span>칼라콘</span></label>
+      <label class="ci" id="wac4"><input type="checkbox" onchange="tci('wac4')"><span>기타</span></label>
+      <div class="divider"></div>
+      <div class="f"><label>주변 가공전선 접촉가능 여부 및 조치</label><input type="text" id="w-wire" placeholder="없음 / 있을 경우 조치내용 기재"></div>
+      <div class="f"><label>주변 지장물 간섭 여부 및 조치</label><input type="text" id="w-obs" placeholder="없음 / 있을 경우 조치내용 기재"></div>
+    </div>
+    <div class="sec" style="margin-top:14px;"><div class="sec-title"><span class="sec-icon">⛓️</span>6. (인양작업) 줄걸이 및 중량물 제원</div>
+      <div class="sub-label">줄걸이 용구</div>
+      <label class="ci" id="wjj1"><input type="checkbox" onchange="tci('wjj1')"><span>와이어로프</span></label>
+      <label class="ci" id="wjj2"><input type="checkbox" onchange="tci('wjj2')"><span>섬유로프</span></label>
+      <label class="ci" id="wjj3"><input type="checkbox" onchange="tci('wjj3')"><span>체인</span></label>
+      <label class="ci" id="wjj4"><input type="checkbox" onchange="tci('wjj4');toggleEtcInput('wjj4-etc',this.checked)"><span>기타</span></label>
+      <div id="wjj4-etc" style="display:none;margin-top:-4px;margin-bottom:10px;">
+        <input type="text" id="wjj4-etc-val" placeholder="기타 줄걸이 용구 명칭 입력" style="font-size:15px;border:1.5px solid #005596;border-radius:10px;padding:12px 13px;width:100%;min-height:50px;background:#EFF6FB;">
+      </div>
+      <div class="sub-label" style="margin-top:10px;">보조 용구</div>
+      <label class="ci" id="wbj1"><input type="checkbox" onchange="tci('wbj1')"><span>클램프</span></label>
+      <label class="ci" id="wbj2"><input type="checkbox" onchange="tci('wbj2')"><span>해커</span></label>
+      <label class="ci" id="wbj3"><input type="checkbox" onchange="tci('wbj3')"><span>체인슬링</span></label>
+      <label class="ci" id="wbj4"><input type="checkbox" onchange="tci('wbj4')"><span>러그</span></label>
+      <label class="ci" id="wbj5"><input type="checkbox" onchange="tci('wbj5');toggleEtcInput('wbj5-etc',this.checked)"><span>기타</span></label>
+      <div id="wbj5-etc" style="display:none;margin-top:-4px;margin-bottom:10px;">
+        <input type="text" id="wbj5-etc-val" placeholder="기타 보조 용구 명칭 입력" style="font-size:15px;border:1.5px solid #005596;border-radius:10px;padding:12px 13px;width:100%;min-height:50px;background:#EFF6FB;">
+      </div>
+      <div class="divider"></div>
+      <div class="f"><label>직경 (mm)</label><input type="number" id="w-rope-d" placeholder="16" step="0.1" min="0"></div>
+      <div class="f"><label>줄걸이 수 (개)</label><input type="number" id="w-rope-n" placeholder="2" min="1"></div>
+      <div class="f"><label>안전작업하중 (ton)</label><input type="number" id="w-safe-load" placeholder="0.00" step="0.01" min="0"></div>
+      <div class="f"><label>안전계수</label><input type="number" id="w-safe-factor" placeholder="5" min="0"></div>
+      <div class="f"><label>최대사용하중 (ton)</label><input type="number" id="w-max-load" placeholder="0.0" step="0.01" min="0"></div>
+      <div class="divider"></div>
+      <div class="sub-label">중량물 제원</div>
+      <div class="f"><label>품명</label><input type="text" id="w-goods-name" placeholder="예) 간이 흙막이 시설 자재"></div>
+      <div class="f"><label>단위중량 (kg)</label><input type="number" id="w-goods-unit" placeholder="0.0" step="0.1" min="0"></div>
+      <div class="f"><label>종류</label><input type="text" id="w-goods-type" placeholder="예) H빔"></div>
+      <div class="f"><label>중량물 크기 (가로x세로x높이 m)</label><input type="text" id="w-goods-size" placeholder="예) 0.3x0.3x6.0"></div>
+      <div class="f"><label>형상</label><input type="text" id="w-goods-shape" placeholder="예) 박스형, 묶음형 등"></div>
+      <div class="f"><label>총중량 (ton)</label><input type="number" id="w-goods-total" placeholder="0.0" step="0.01" min="0"></div>
+      <div class="f"><label>인양높이 (m)</label><input type="number" id="w-goods-height" placeholder="0.0" step="0.1" min="0"></div>
+      <div class="f"><label>필요 작업반경 (m)</label><input type="number" id="w-goods-radius" placeholder="0.0" step="0.1" min="0"></div>
+      <div class="f"><label>총 양중수량 (개)</label><input type="number" id="w-goods-qty" placeholder="0" min="0"></div>
+      <div class="f"><label>1회 양중중량 (ton)</label><input type="number" id="w-goods-once" placeholder="0.0" step="0.01" min="0"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-back" onclick="goStep(0)">←</button>
+      <button class="btn" onclick="goStep(2)">다음 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: 안전점검 -->
+  <div id="ws2" style="display:none;">
+    <div class="sec"><div class="sec-title"><span class="sec-icon">✅</span>건설기계 작업안전 점검</div>
+      <div style="font-size:13px;color:#888;margin-bottom:14px;line-height:1.6;">
+        선택한 건설기계별 작업안전 점검표입니다.<br>
+        <span style="color:#005596;font-weight:600;">"일괄 체크"로 전체를 적정 처리하거나, "자세히 보기"로 항목별로 점검하세요.</span>
+      </div>
+      <div id="insp-check-wrap"></div>
+    </div>
+    <div class="sec" id="hazard-section">
+      <div class="sec-title"><span class="sec-icon">⚠️</span>재해유형별 안전조치</div>
+      <div style="font-size:13px;color:#888;margin-bottom:12px;line-height:1.6;">
+        선택한 건설기계 종류별 재해유형과 안전조치입니다. 현장에 맞게 안전조치 내용을 수정할 수 있습니다.
+      </div>
+      <div id="hazard-wrap"></div>
+    </div>
+    <div class="sec" id="route-section">
+      <div class="sec-title"><span class="sec-icon">🗺️</span>운행경로</div>
+      <div style="font-size:13px;color:#666;margin-bottom:14px;line-height:1.6;">
+        건설기계 종류별로 운행경로 도면을 따로 업로드할 수 있습니다.<br>
+        <span style="color:#005596;font-weight:600;">업로드한 이미지는 해당 장비의 PDF 페이지에 삽입됩니다.</span>
+      </div>
+      <div id="route-wrap"></div>
+    </div>
+    <div class="sec" id="seq-section">
+      <div class="sec-title"><span class="sec-icon">📝</span>작업순서별 위험요인</div>
+      <div style="font-size:13px;color:#888;margin-bottom:12px;line-height:1.6;">
+        건설기계 종류별로 해당 장비의 작업순서와 위험요인을 입력하세요.
+      </div>
+      <div id="seq-wrap"></div>
+    </div>
+    <div class="sec"><div class="sec-title"><span class="sec-icon">📌</span>기타 특별사항</div>
+      <textarea id="w-special" placeholder="현장 특성에 맞는 추가 안전사항, 비상연락망 등 기재"></textarea>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost btn-back" onclick="goStep(1)">←</button>
+      <button class="btn" onclick="goStep(3)">다음 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: 결재/서명 -->
+  <div id="ws3" style="display:none;">
+    <div class="sec"><div class="sec-title"><span class="sec-icon">📊</span>작성 내용 요약</div>
+      <div id="summ-wrap"></div>
+    </div>
+    <div class="warn-box">⚠️ 서명 전 작성 내용을 반드시 확인하세요. 허위 작성 시 산업안전보건법에 따른 책임이 발생합니다.</div>
+    <div class="sec"><div class="sec-title"><span class="sec-icon">✍️</span>결재 / 서명</div>
+      <div style="font-size:13px;color:#888;margin-bottom:14px;line-height:1.6;">
+        각 담당자의 성명을 입력하고 서명 버튼을 눌러 직접 서명하세요.<br>
+        <span style="color:#005596;font-weight:600;">입력한 내용은 결재란과 서명란에 함께 출력됩니다.</span>
+      </div>
+      <div class="sub-label">도급인</div>
+      <div class="sign-card" id="sgcard1">
+        <div class="sign-row">
+          <div class="f" style="flex:1;margin-bottom:0;"><label>성명</label><input type="text" id="sgname1" placeholder="도급인 담당자 성명" oninput="sv2sign(1)"></div>
+          <button class="sign-btn" id="sgbtn1" onclick="openSignModal(1,'도급인 담당자')">✏️<br>서명</button>
+        </div>
+      </div>
+      <div class="sign-card" id="sgcard2">
+        <div class="sign-row">
+          <div class="f" style="flex:1;margin-bottom:0;"><label>성명</label><input type="text" id="sgname2" placeholder="관리감독자 성명" oninput="sv2sign(2)"></div>
+          <button class="sign-btn" id="sgbtn2" onclick="openSignModal(2,'관리감독자')">✏️<br>서명</button>
+        </div>
+      </div>
+      <div class="sign-card" id="sgcard5">
+        <div class="sign-row">
+          <div class="f" style="flex:1;margin-bottom:0;"><label>성명</label><input type="text" id="sgname5" placeholder="도급인 사업주 성명" oninput="sv2sign(5)"></div>
+          <button class="sign-btn" id="sgbtn5" onclick="openSignModal(5,'도급인 사업주')">✏️<br>서명</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="sub-label">수급인</div>
+      <div class="sign-card" id="sgcard3">
+        <div class="sign-row">
+          <div class="f" style="flex:1;margin-bottom:0;"><label>성명</label><input type="text" id="sgname3" placeholder="수급인 작성자 성명" oninput="sv2sign(3)"></div>
+          <button class="sign-btn" id="sgbtn3" onclick="openSignModal(3,'수급인 작성자')">✏️<br>서명</button>
+        </div>
+      </div>
+      <div class="sign-card" id="sgcard4">
+        <div class="sign-row">
+          <div class="f" style="flex:1;margin-bottom:0;"><label>성명</label><input type="text" id="sgname4" placeholder="수급인 검토자 성명" oninput="sv2sign(4)"></div>
+          <button class="sign-btn" id="sgbtn4" onclick="openSignModal(4,'수급인 검토자')">✏️<br>서명</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 서명 데이터 보관용 (출력 시 참조) -->
+    <div style="display:none;">
+      <canvas id="sgcanvas1" width="600" height="180"></canvas>
+      <canvas id="sgcanvas2" width="600" height="180"></canvas>
+      <canvas id="sgcanvas3" width="600" height="180"></canvas>
+      <canvas id="sgcanvas4" width="600" height="180"></canvas>
+      <canvas id="sgcanvas5" width="600" height="180"></canvas>
+    </div>
+    <div class="hint-box">📄 <strong>PDF 저장 방법</strong><br>아래 버튼 → 인쇄 화면 열림<br><strong>프린터 선택 → "PDF로 저장"</strong> 선택<br>핸드폰 기본 한글 폰트가 자동 적용됩니다.</div>
+    <button class="btn" style="font-size:17px;min-height:60px;" onclick="printDoc()">🖨️ 작업계획서 PDF 출력</button>
+    <div style="margin-top:12px;padding:14px;background:#E8F4FB;border:1px solid #7BBEDD;border-radius:12px;">
+      <div style="font-size:13px;color:#003F72;font-weight:600;margin-bottom:6px;">💾 작업계획서 이어쓰기 저장</div>
+      <div style="font-size:12px;color:#555;margin-bottom:10px;line-height:1.6;">
+        어느 단계에서든 저장하고 나중에 이어서 작성할 수 있습니다.<br>
+        상단 <strong>💾 저장</strong> 버튼 또는 아래 버튼으로 저장하세요.<br>
+        <span style="color:#003F72;">수급인 → 도급인 서명 전달 시에도 활용하세요.</span>
+      </div>
+      <button class="btn btn-outline" style="border-color:#003F72;color:#003F72;" onclick="saveWorkplanFile()">💾 작업계획서 파일 저장 (.vcwp)</button>
+    </div>
+    <div class="nav-row" style="margin-top:10px;">
+      <button class="btn btn-ghost btn-back" onclick="goStep(2)">←</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ 서명 모달 ════════════ -->
+<div id="sign-modal" class="sign-modal">
+  <div class="sign-modal-box">
+    <div class="sign-modal-head">
+      <span id="sign-modal-title" style="font-size:15px;font-weight:600;"></span>
+      <button onclick="closeSignModal()" style="background:none;border:none;font-size:22px;color:#888;cursor:pointer;padding:4px;line-height:1;">✕</button>
+    </div>
+    <div style="font-size:12px;color:#888;margin-bottom:8px;">아래 영역에 손가락 또는 펜으로 서명해 주세요</div>
+    <div class="sign-modal-canvas-wrap">
+      <canvas id="sign-modal-canvas" width="600" height="320"></canvas>
+    </div>
+    <div class="nav-row" style="margin-top:12px;">
+      <button class="btn btn-ghost" style="margin-bottom:0;" onclick="clearSignModal()">🗑️ 지우기</button>
+      <button class="btn" style="margin-bottom:0;" onclick="saveSignModal()">✓ 서명 완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ 파일명 입력 모달 ════════════ -->
+<div id="filename-modal" class="sign-modal">
+  <div class="sign-modal-box" style="max-width:380px;">
+    <div class="sign-modal-head">
+      <span style="font-size:15px;font-weight:600;">💾 파일명 입력</span>
+      <button onclick="closeFilenameModal()" style="background:none;border:none;font-size:22px;color:#888;cursor:pointer;padding:4px;line-height:1;">✕</button>
+    </div>
+    <div style="font-size:13px;color:#888;margin-bottom:12px;">저장할 파일명을 입력하세요.<br>비워두면 기본 이름으로 저장됩니다.</div>
+    <input id="filename-input" type="text"
+      style="width:100%;font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;min-height:52px;margin-bottom:4px;font-family:inherit;"
+      onkeydown="if(event.key==='Enter')confirmSaveFilename()">
+    <div style="font-size:11px;color:#aaa;margin-bottom:14px;">.vcwp 확장자는 자동으로 붙습니다</div>
+    <div class="nav-row" style="margin-top:0;">
+      <button class="btn btn-ghost" style="margin-bottom:0;" onclick="closeFilenameModal()">취소</button>
+      <button class="btn" style="margin-bottom:0;" onclick="confirmSaveFilename()">저장</button>
+    </div>
+  </div>
+</div>
+<div id="print-area"></div>
+
+<script>
+var SKEY='workplan_preset_v1';
+var eqOrder={eq:[],weq:[]};
+var seqCount={};   /* key: type -> count */
+var isEdit=false;
+var signs={
+  1:{name:'',img:''},
+  2:{name:'',img:''},
+  3:{name:'',img:''},
+  4:{name:'',img:''},
+  5:{name:'',img:''}
+};
+var currentSignIdx=null;
+var signDrawing=false;
+var signLastX=0,signLastY=0;
+var memberCount=0;
+
+/* 날짜별 저장 카운터 — 앱을 껐다 켜도 유지, 날짜 바뀌면 자동 리셋 */
+function getNextSaveCount(){
+  var now=new Date();
+  var today=(now.getMonth()+1<10?'0':'')+(now.getMonth()+1)+(now.getDate()<10?'0':'')+now.getDate();
+  var stored=JSON.parse(localStorage.getItem('vcwp_save_counter')||'{}');
+  /* 날짜가 다르면 리셋 */
+  if(stored.date!==today)stored={date:today,count:0};
+  stored.count++;
+  localStorage.setItem('vcwp_save_counter',JSON.stringify(stored));
+  return {mmdd:today,seq:stored.count};
+}
+var roleRowCount={};
+
+var EQ_CFG={
+  '굴착기':{icon:'🚜',fields:[['장비명(모델명)','text','굴착기(CAT-000)'],['등록번호','text','부산 00가 0000'],['제조사','text','OO기계'],['제작연도','text','2020년도'],['보험가입여부','ins',''],['보험유효기간','date',''],['정기검사일','date',''],['검사유효기간','date',''],['정격하중(ton)','num','0.0'],['제한속도(km/h)','num','10']],att:['버킷','브레이커','인양용 달기구','크램셸'],insp:['후사경·후미등·후진경보장치','후방영상표시장치','작업장치 이탈방지 안전핀','좌석 안전띠','브레이크·클러치 작동상태']},
+  '덤프트럭':{icon:'🚛',fields:[['차량명(모델명)','text','덤프트럭(OO-000)'],['등록번호','text','00가 0000'],['제조사','text','OO자동차'],['제작연도','text','2020년도'],['보험가입여부','ins',''],['보험유효기간','date',''],['최대적재량(ton)','num','15'],['제한속도(km/h)','num','20']],att:['적재함 덮개','후방경보장치'],insp:['후사경·후미등·후진경보장치','후방영상표시장치','제동장치(브레이크)','적재함 잠금장치','좌석 안전띠']},
+  '이동식크레인':{icon:'🏗️',fields:[['크레인명(모델명)','text','이동식크레인(OO-000)'],['등록번호','text','부산 00가 0000'],['제조사','text','OO기계'],['제작연도','text','2020년도'],['보험가입여부','ins',''],['보험유효기간','date',''],['안전검사일','date',''],['검사유효기간','date',''],['정격하중(ton)','num','0.0'],['최대작업반경(m)','num','0.0'],['아웃트리거최대폭(m)','num','0.0'],['제한속도(km/h)','num','10']],att:['와이어로프','훅 해지장치','체인슬링','클램프'],insp:['후사경·후미등·후진경보장치','과부하 방지장치','권과 방지장치','아웃트리거 전도방지장치','훅 해지장치']},
+  '지게차':{icon:'🚜',fields:[['지게차명(모델명)','text','지게차(OO-000)'],['등록번호','text','부산 00가 0000'],['제조사','text','OO기계'],['제작연도','text','2020년도'],['보험가입여부','ins',''],['보험유효기간','date',''],['정기검사일','date',''],['검사유효기간','date',''],['최대하중(ton)','num','0.0'],['제한속도(km/h)','num','10']],att:['포크','힌지드 버킷','로테이팅 클램프'],insp:['전조등·후미등·경보장치','포크 이상 유무','마스트 작동상태','제동장치(브레이크)','좌석 안전띠']},
+  '로더':{icon:'🚜',fields:[['로더명(모델명)','text','로더(OO-000)'],['등록번호','text','부산 00가 0000'],['제조사','text','OO기계'],['제작연도','text','2020년도'],['보험가입여부','ins',''],['보험유효기간','date',''],['정기검사일','date',''],['검사유효기간','date',''],['정격하중(ton)','num','0.0'],['제한속도(km/h)','num','15']],att:['버킷','팔레트 포크'],insp:['전조등·후미등·경보장치','버킷 안전핀','제동장치(브레이크)','좌석 안전띠']},
+  '기타':{icon:'⚙️',fields:[['기계명(모델명)','text',''],['등록번호','text',''],['제조사','text',''],['제작연도','text',''],['보험가입여부','ins',''],['보험유효기간','date',''],['정기검사일','date',''],['검사유효기간','date',''],['정격하중(ton)','num',''],['제한속도(km/h)','num','']],att:['작업장치1','작업장치2'],insp:['전조등·후미등·경보장치','제동장치(브레이크)','안전장치 작동상태','좌석 안전띠']}
+};
+
+/* ══════════════════════════
+   장비 관리 (온보딩)
+   ══════════════════════════ */
+var eqCount=0;
+var weqRowCount=0;
+
+var EQ_TYPES=['굴착기(백호)','덤프트럭','이동식크레인','지게차','로더','기타'];
+
+function addEquipment(data){
+  eqCount++;
+  var n=eqCount;
+  var typeOpts=EQ_TYPES.map(function(t){return '<option value="'+t+'"'+(data&&data.type===t?' selected':'')+'>'+t+'</option>';}).join('');
+  var d2=document.createElement('div');
+  d2.id='eq-item-'+n;
+  d2.style.cssText='border:1.5px solid #e8e8e8;border-radius:14px;padding:16px;margin-bottom:12px;background:#fff;';
+  d2.innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">'+
+    '<span style="font-size:14px;font-weight:600;color:#005596;" class="eq-num">장비 '+n+'</span>'+
+    '<button onclick="removeEquipment(\'eq-item-'+n+'\')" style="background:none;border:none;font-size:22px;color:#ccc;cursor:pointer;padding:4px;line-height:1;">✕</button>'+
+    '</div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">장비 종류 *</label>'+
+    '<select id="eq-type-'+n+'" style="font-size:16px;min-height:52px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;">'+
+    '<option value="">선택하세요</option>'+typeOpts+'</select></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">장비명 (모델명) *</label>'+
+    '<input type="text" id="eq-name-'+n+'" placeholder="예) 굴착기 (CAT-320)" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">등록번호</label>'+
+    '<input type="text" id="eq-reg-'+n+'" placeholder="예) 부산 02가 ○○○○" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">제조사</label>'+
+    '<input type="text" id="eq-maker-'+n+'" placeholder="예) OO기계" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">제작연도</label>'+
+    '<input type="text" id="eq-year-'+n+'" placeholder="예) 2020년도" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">보험 가입 여부</label>'+
+    '<div style="display:flex;gap:10px;">'+
+    '<label class="ci" id="eq-ins-y-'+n+'" style="flex:1;margin-bottom:0;" onclick="eqInsToggle('+n+',\'y\')"><input type="checkbox" id="eq-ins-yc-'+n+'"><span>가입</span></label>'+
+    '<label class="ci" id="eq-ins-n-'+n+'" style="flex:1;margin-bottom:0;" onclick="eqInsToggle('+n+',\'n\')"><input type="checkbox" id="eq-ins-nc-'+n+'"><span>미가입</span></label>'+
+    '</div>'+
+    '<div id="eq-ins-name-wrap-'+n+'" style="display:none;margin-top:8px;">'+
+    '<input type="text" id="eq-ins-name-'+n+'" placeholder="보험사명 입력" style="font-size:16px;border:1.5px solid #005596;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#f9fff5;font-family:inherit;"></div></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">보험 유효기간</label>'+
+    '<input type="date" id="eq-ins-exp-'+n+'" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">정기검사일</label>'+
+    '<input type="date" id="eq-insp-'+n+'" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">검사 유효기간</label>'+
+    '<input type="date" id="eq-insp-exp-'+n+'" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">정격하중 (ton)</label>'+
+    '<input type="number" id="eq-load-'+n+'" placeholder="0.0" step="0.1" min="0" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">제한속도 (km/h)</label>'+
+    '<input type="number" id="eq-speed-'+n+'" placeholder="10" min="0" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;font-family:inherit;"></div>';
+  var wrap=document.getElementById('ob-eq-list');
+  if(wrap)wrap.appendChild(d2);
+  if(data){
+    sv('eq-type-'+n,data.type||'');sv('eq-name-'+n,data.name||'');sv('eq-reg-'+n,data.reg||'');
+    sv('eq-maker-'+n,data.maker||'');sv('eq-year-'+n,data.year||'');
+    sv('eq-ins-exp-'+n,data.insExp||'');sv('eq-insp-'+n,data.insp||'');
+    sv('eq-insp-exp-'+n,data.inspExp||'');sv('eq-load-'+n,data.load||'');sv('eq-speed-'+n,data.speed||'');
+    if(data.ins==='가입'){
+      document.getElementById('eq-ins-yc-'+n).checked=true;
+      document.getElementById('eq-ins-y-'+n).classList.add('on');
+      document.getElementById('eq-ins-name-wrap-'+n).style.display='block';
+      sv('eq-ins-name-'+n,data.insName||'');
+    }else if(data.ins==='미가입'){
+      document.getElementById('eq-ins-nc-'+n).checked=true;
+      document.getElementById('eq-ins-n-'+n).classList.add('on');
+    }
+  }
+}
+
+function eqInsToggle(n,choice){
+  var yEl=document.getElementById('eq-ins-y-'+n);var nEl=document.getElementById('eq-ins-n-'+n);
+  var ycEl=document.getElementById('eq-ins-yc-'+n);var ncEl=document.getElementById('eq-ins-nc-'+n);
+  var wrapEl=document.getElementById('eq-ins-name-wrap-'+n);
+  if(choice==='y'){
+    if(ycEl)ycEl.checked=true;if(ncEl)ncEl.checked=false;
+    if(yEl)yEl.classList.add('on');if(nEl)nEl.classList.remove('on');
+    if(wrapEl)wrapEl.style.display='block';
+  }else{
+    if(ncEl)ncEl.checked=true;if(ycEl)ycEl.checked=false;
+    if(nEl)nEl.classList.add('on');if(yEl)yEl.classList.remove('on');
+    if(wrapEl)wrapEl.style.display='none';
+  }
+}
+
+function removeEquipment(id){
+  var el=document.getElementById(id);if(el)el.remove();
+  var cards=document.querySelectorAll('#ob-eq-list > div[id^="eq-item-"]');
+  cards.forEach(function(c,i){var s=c.querySelector('.eq-num');if(s)s.textContent='장비 '+(i+1);});
+}
+
+function collectEquipments(){
+  var list=[];
+  var cards=document.querySelectorAll('#ob-eq-list > div[id^="eq-item-"]');
+  cards.forEach(function(c){
+    var n=c.id.replace('eq-item-','');
+    var name=(document.getElementById('eq-name-'+n)||{value:''}).value.trim();
+    if(!name)return;
+    var insY=document.getElementById('eq-ins-yc-'+n);
+    var insN=document.getElementById('eq-ins-nc-'+n);
+    var ins=insY&&insY.checked?'가입':(insN&&insN.checked?'미가입':'');
+    list.push({
+      type:(document.getElementById('eq-type-'+n)||{value:''}).value.trim(),
+      name:name,
+      reg:(document.getElementById('eq-reg-'+n)||{value:''}).value.trim(),
+      maker:(document.getElementById('eq-maker-'+n)||{value:''}).value.trim(),
+      year:(document.getElementById('eq-year-'+n)||{value:''}).value.trim(),
+      ins:ins,
+      insName:ins==='가입'?(document.getElementById('eq-ins-name-'+n)||{value:''}).value.trim():'',
+      insExp:(document.getElementById('eq-ins-exp-'+n)||{value:''}).value.trim(),
+      insp:(document.getElementById('eq-insp-'+n)||{value:''}).value.trim(),
+      inspExp:(document.getElementById('eq-insp-exp-'+n)||{value:''}).value.trim(),
+      load:(document.getElementById('eq-load-'+n)||{value:''}).value.trim(),
+      speed:(document.getElementById('eq-speed-'+n)||{value:''}).value.trim()
+    });
+  });
+  return list;
+}
+
+function loadEquipmentsToForm(list){
+  eqCount=0;
+  var wrap=document.getElementById('ob-eq-list');
+  if(wrap)wrap.innerHTML='';
+  list.forEach(function(item){addEquipment(item);});
+}
+
+/* ══════════════════════════
+   STEP3 장비 선택박스
+   ══════════════════════════ */
+function buildEqOpts(preset){
+  var list=(preset&&preset.equipment&&preset.equipment.list)||[];
+  if(!list.length)return '<option value="">회사 정보에 등록된 장비 없음</option>';
+  return '<option value="">장비를 선택하세요</option>'+
+    list.map(function(eq,i){
+      var label=(eq.name||eq.type||'장비 '+(i+1))+(eq.reg?' ('+eq.reg+')':'');
+      return '<option value="'+i+'">'+label+'</option>';
+    }).join('');
+}
+
+function addWeqRow(){
+  var preset=loadLocal();
+  weqRowCount++;
+  var n=weqRowCount;
+  var rowId='weq-row-'+n;
+  var opts=buildEqOpts(preset);
+  var d=document.createElement('div');
+  d.id=rowId;
+  d.style.cssText='border:1.5px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:10px;background:#fafff7;';
+  d.innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'+
+    '<span style="font-size:13px;font-weight:600;color:#005596;">투입 장비 '+n+'</span>'+
+    '<button onclick="document.getElementById(\''+rowId+'\').remove();" style="background:none;border:none;font-size:20px;color:#ccc;cursor:pointer;padding:4px;">✕</button>'+
+    '</div>'+
+    '<div class="f"><label>장비 선택</label>'+
+    '<select id="weq-sel-'+n+'" onchange="applyEqToRow('+n+',this.value)" style="font-size:16px;min-height:52px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;">'+opts+'</select></div>'+
+    '<div id="weq-summary-'+n+'" style="display:none;background:#E8F4FB;border:1px solid #7BBEDD;border-radius:8px;padding:10px 12px;font-size:13px;color:#003F72;margin-top:8px;">'+
+    '✓ <strong id="weq-summary-name-'+n+'"></strong> &nbsp;<span style="color:#5a8a3a;">제원 정보가 PDF 출력물에 자동으로 포함됩니다</span>'+
+    '</div>'+
+    '<div id="weq-info-'+n+'" style="display:none;">'+
+    '<input type="text" id="weq-name-'+n+'">'+
+    '<input type="text" id="weq-reg-'+n+'">'+
+    '<input type="text" id="weq-maker-'+n+'">'+
+    '<input type="text" id="weq-year-'+n+'">'+
+    '<input type="text" id="weq-ins-'+n+'">'+
+    '<input type="text" id="weq-ins-exp-'+n+'">'+
+    '<input type="text" id="weq-insp-'+n+'">'+
+    '<input type="text" id="weq-insp-exp-'+n+'">'+
+    '<input type="text" id="weq-load-'+n+'">'+
+    '<input type="text" id="weq-speed-'+n+'">'+
+    '<input type="hidden" id="weq-type-'+n+'">'+
+    '</div>'+
+    '<div style="margin-top:14px;padding-top:14px;border-top:1.5px dashed #d8e8c8;">'+
+    '<div style="font-size:13px;font-weight:700;color:#005596;margin-bottom:8px;">👥 이 장비의 투입 인원</div>'+
+    '<div style="font-size:12px;color:#888;margin-bottom:10px;">이 장비를 운전·유도·지휘할 인원을 선택하세요.</div>'+
+    '<div style="font-size:12px;font-weight:600;color:#555;margin-bottom:4px;">운전원</div>'+
+    '<div id="weq-pers-op-list-'+n+'"></div>'+
+    '<button class="btn btn-outline" style="margin-top:2px;margin-bottom:12px;min-height:42px;font-size:13px;" onclick="addRoleRow('+n+',\'op\',\'운전원\')">+ 운전원 추가</button>'+
+    '<div style="font-size:12px;font-weight:600;color:#555;margin-bottom:4px;">유도자</div>'+
+    '<div id="weq-pers-guide-list-'+n+'"></div>'+
+    '<button class="btn btn-outline" style="margin-top:2px;margin-bottom:12px;min-height:42px;font-size:13px;" onclick="addRoleRow('+n+',\'guide\',\'유도자\')">+ 유도자 추가</button>'+
+    '<div style="font-size:12px;font-weight:600;color:#555;margin-bottom:4px;">작업지휘자</div>'+
+    '<div id="weq-pers-lead-list-'+n+'"></div>'+
+    '<button class="btn btn-outline" style="margin-top:2px;min-height:42px;font-size:13px;" onclick="addRoleRow('+n+',\'lead\',\'작업지휘자\')">+ 작업지휘자 추가</button>'+
+    '</div>';
+  var wrap=document.getElementById('weq-row-list');
+  if(wrap)wrap.appendChild(d);
+}
+
+function applyEqToRow(n,idx){
+  var infoDiv=document.getElementById('weq-info-'+n);
+  var summaryDiv=document.getElementById('weq-summary-'+n);
+  if(idx===''){
+    if(infoDiv)infoDiv.style.display='none';
+    if(summaryDiv)summaryDiv.style.display='none';
+    return;
+  }
+  var preset=loadLocal();
+  var list=(preset&&preset.equipment&&preset.equipment.list)||[];
+  var eq=list[parseInt(idx)];
+  if(!eq){
+    if(infoDiv)infoDiv.style.display='none';
+    if(summaryDiv)summaryDiv.style.display='none';
+    return;
+  }
+  sv('weq-name-'+n,eq.name||'');
+  sv('weq-reg-'+n,eq.reg||'');
+  sv('weq-maker-'+n,eq.maker||'');
+  sv('weq-year-'+n,eq.year||'');
+  sv('weq-ins-'+n,eq.ins==='가입'?'가입 ('+eq.insName+')':eq.ins||'');
+  sv('weq-ins-exp-'+n,eq.insExp||'');
+  sv('weq-insp-'+n,eq.insp||'');
+  sv('weq-insp-exp-'+n,eq.inspExp||'');
+  sv('weq-load-'+n,eq.load||'');
+  sv('weq-speed-'+n,eq.speed||'');
+  sv('weq-type-'+n,eq.type||'');
+  /* 선택화면에는 장비명만 요약 표시, 상세 제원은 PDF 출력에만 사용 */
+  var nameEl=document.getElementById('weq-summary-name-'+n);
+  if(nameEl)nameEl.textContent=(eq.name||'')+(eq.reg?' ('+eq.reg+')':'');
+  if(summaryDiv)summaryDiv.style.display='block';
+}
+
+function getWeqRows(){
+  var rows=[];
+  var list=document.getElementById('weq-row-list');
+  if(!list)return rows;
+  list.querySelectorAll('div[id^="weq-row-"]').forEach(function(row){
+    var n=row.id.replace('weq-row-','');
+    var name=gv('weq-name-'+n);
+    if(!name)return;
+    rows.push({
+      weqN:n,
+      type:gv('weq-type-'+n),
+      name:name,reg:gv('weq-reg-'+n),maker:gv('weq-maker-'+n),year:gv('weq-year-'+n),
+      ins:gv('weq-ins-'+n),insExp:gv('weq-ins-exp-'+n),insp:gv('weq-insp-'+n),
+      inspExp:gv('weq-insp-exp-'+n),load:gv('weq-load-'+n),speed:gv('weq-speed-'+n)
+    });
+  });
+  return rows;
+}
+
+
+function addMember(data){
+  memberCount++;
+  var n=memberCount;
+  var eduList=['특별교육','건설업 기초안전보건교육','기타 자격 관련 교육','안전보건 특별교육'];
+  var d2=document.createElement('div');
+  d2.id='member-'+n;
+  d2.style.cssText='border:1.5px solid #e8e8e8;border-radius:14px;padding:16px;margin-bottom:12px;background:#fff;';
+  d2.innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">'+
+    '<span style="font-size:14px;font-weight:600;color:#005596;" class="mb-num">인원 '+n+'</span>'+
+    '<button onclick="removeMember(\'member-'+n+'\')" style="background:none;border:none;font-size:22px;color:#ccc;cursor:pointer;padding:4px;line-height:1;">✕</button>'+
+    '</div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">성명 *</label>'+
+    '<input type="text" id="mb-name-'+n+'" placeholder="이름 (필수)" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">직책</label>'+
+    '<input type="text" id="mb-role-'+n+'" placeholder="예) 운전원, 유도자, 작업반장" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">면허 / 자격</label>'+
+    '<input type="text" id="mb-lic-'+n+'" placeholder="예) 건설기계조종사 면허번호" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">소속</label>'+
+    '<input type="text" id="mb-org-'+n+'" placeholder="예) 자회사, 임대사" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">연락처</label>'+
+    '<input type="tel" id="mb-tel-'+n+'" placeholder="010-0000-0000" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;background:#fff;color:#1a1a1a;font-family:inherit;"></div>'+
+    '<div style="font-size:13px;font-weight:600;color:#555;margin:10px 0 8px;">교육 이수 현황</div>'+
+    eduList.map(function(edu,i){
+      var eid='mb-edu-'+n+'-'+i;
+      return '<label class="ci" id="'+eid+'" style="margin-bottom:8px;"><input type="checkbox" onchange="tci(\''+eid+'\')"><span>'+edu+'</span></label>';
+    }).join('');
+  var wrap=document.getElementById('ob-members-wrap');
+  if(wrap)wrap.appendChild(d2);
+  if(data){
+    sv('mb-name-'+n,data.name||'');
+    sv('mb-role-'+n,data.role||'');
+    sv('mb-lic-'+n,data.lic||'');
+    sv('mb-org-'+n,data.org||'');
+    sv('mb-tel-'+n,data.tel||'');
+    if(data.edu){data.edu.forEach(function(v,i){scb('mb-edu-'+n+'-'+i,v);});}
+  }
+}
+
+function removeMember(id){
+  var el=document.getElementById(id);
+  if(el)el.remove();
+  var cards=document.querySelectorAll('#ob-members-wrap > div[id^="member-"]');
+  cards.forEach(function(c,i){
+    var span=c.querySelector('.mb-num');
+    if(span)span.textContent='인원 '+(i+1);
+  });
+}
+
+function collectMembers(){
+  var members=[];
+  var cards=document.querySelectorAll('#ob-members-wrap > div[id^="member-"]');
+  cards.forEach(function(c){
+    var n=c.id.replace('member-','');
+    var nameEl=document.getElementById('mb-name-'+n);
+    var name=nameEl?nameEl.value.trim():'';
+    if(!name)return;
+    var edu=[];
+    for(var i=0;i<4;i++){edu.push(gcb('mb-edu-'+n+'-'+i));}
+    var roleEl=document.getElementById('mb-role-'+n);
+    var licEl=document.getElementById('mb-lic-'+n);
+    var orgEl=document.getElementById('mb-org-'+n);
+    var telEl=document.getElementById('mb-tel-'+n);
+    members.push({
+      name:name,
+      role:roleEl?roleEl.value.trim():'',
+      lic:licEl?licEl.value.trim():'',
+      org:orgEl?orgEl.value.trim():'',
+      tel:telEl?telEl.value.trim():'',
+      edu:edu
+    });
+  });
+  return members;
+}
+
+function loadMembersToForm(members){
+  memberCount=0;
+  var wrap=document.getElementById('ob-members-wrap');
+  if(wrap)wrap.innerHTML='';
+  if(members&&members.length){
+    members.forEach(function(m){addMember(m);});
+  }
+}
+
+/* ══════════════════════════
+   STEP2 투입인원 - 직책별 선택박스
+   ══════════════════════════ */
+function buildMemberOpts(){
+  var preset=loadLocal();
+  var members=(preset&&preset.members)||[];
+  if(!members.length)return '<option value="">회사 정보에 등록된 인원 없음</option>';
+  return '<option value="">이름을 선택하세요</option>'+
+    members.map(function(m){
+      return '<option value="'+m.name+'">'+m.name+(m.role?' ('+m.role+')':'')+'</option>';
+    }).join('');
+}
+
+function addRoleRow(weqN,role,label){
+  var listId='weq-pers-'+role+'-list-'+weqN;
+  var key=weqN+'_'+role;
+  roleRowCount[key]=(roleRowCount[key]||0)+1;
+  var n=roleRowCount[key];
+  var rowId='w-'+weqN+'-'+role+'-row-'+n;
+  var opts=buildMemberOpts();
+  var d2=document.createElement('div');
+  d2.id=rowId;
+  d2.style.cssText='border:1.5px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:10px;background:#fafff7;';
+  d2.innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'+
+    '<span style="font-size:13px;font-weight:600;color:#005596;">'+label+' '+n+'</span>'+
+    '<button onclick="document.getElementById(\''+rowId+'\').remove();" style="background:none;border:none;font-size:20px;color:#ccc;cursor:pointer;padding:4px;">✕</button>'+
+    '</div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">이름 선택</label>'+
+    '<select id="ws-'+weqN+'-'+role+'-sel-'+n+'" onchange="applyMemberToRole('+weqN+',\''+role+'\','+n+',this.value)" '+
+    'style="font-size:16px;min-height:52px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;-webkit-appearance:none;">'+
+    opts+'</select></div>'+
+    '<div id="ws-'+weqN+'-'+role+'-info-'+n+'" style="display:none;">'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">성명</label><input type="text" id="ws-'+weqN+'-'+role+'-name-'+n+'" readonly style="background:#f8f8f8;font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">직책</label><input type="text" id="ws-'+weqN+'-'+role+'-role-'+n+'" readonly style="background:#f8f8f8;font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">면허 / 자격</label><input type="text" id="ws-'+weqN+'-'+role+'-lic-'+n+'" readonly style="background:#f8f8f8;font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">소속</label><input type="text" id="ws-'+weqN+'-'+role+'-org-'+n+'" readonly style="background:#f8f8f8;font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;"></div>'+
+    '<div class="f"><label style="font-size:13px;font-weight:600;color:#555;">연락처</label><input type="tel" id="ws-'+weqN+'-'+role+'-tel-'+n+'" readonly style="background:#f8f8f8;font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;"></div>'+
+    '<div style="font-size:12px;color:#888;margin-top:2px;padding:4px 0;">교육이수: <span id="ws-'+weqN+'-'+role+'-edu-'+n+'"></span></div>'+
+    '</div>';
+  var list=document.getElementById(listId);
+  if(list)list.appendChild(d2);
+}
+
+function applyMemberToRole(weqN,role,n,name){
+  var infoDiv=document.getElementById('ws-'+weqN+'-'+role+'-info-'+n);
+  if(!name){if(infoDiv)infoDiv.style.display='none';return;}
+  var preset=loadLocal();
+  var members=(preset&&preset.members)||[];
+  var m=null;
+  for(var i=0;i<members.length;i++){if(members[i].name===name){m=members[i];break;}}
+  if(!m){if(infoDiv)infoDiv.style.display='none';return;}
+  sv('ws-'+weqN+'-'+role+'-name-'+n,m.name||'');
+  sv('ws-'+weqN+'-'+role+'-role-'+n,m.role||'');
+  sv('ws-'+weqN+'-'+role+'-lic-'+n,m.lic||'');
+  sv('ws-'+weqN+'-'+role+'-org-'+n,m.org||'');
+  sv('ws-'+weqN+'-'+role+'-tel-'+n,m.tel||'');
+  var eduLabels=['특별교육','건설업 기초','자격 관련','안전보건 특별'];
+  var eduStr=(m.edu||[]).map(function(v,i){return v?eduLabels[i]:null;}).filter(Boolean).join(', ')||'없음';
+  var eduEl=document.getElementById('ws-'+weqN+'-'+role+'-edu-'+n);
+  if(eduEl)eduEl.textContent=eduStr;
+  if(infoDiv)infoDiv.style.display='block';
+}
+
+/* 특정 장비(weqN)의 특정 직책(role) 인원 목록 읽기 */
+function getRoleRows(weqN,role){
+  var rows=[];
+  var list=document.getElementById('weq-pers-'+role+'-list-'+weqN);
+  if(!list)return rows;
+  var items=list.querySelectorAll('div[id^="w-'+weqN+'-'+role+'-row-"]');
+  items.forEach(function(row){
+    var n=row.id.replace('w-'+weqN+'-'+role+'-row-','');
+    var nameEl=document.getElementById('ws-'+weqN+'-'+role+'-name-'+n);
+    var name=nameEl?nameEl.value.trim():'';
+    if(!name)return;
+    var roleEl=document.getElementById('ws-'+weqN+'-'+role+'-role-'+n);
+    var licEl=document.getElementById('ws-'+weqN+'-'+role+'-lic-'+n);
+    var orgEl=document.getElementById('ws-'+weqN+'-'+role+'-org-'+n);
+    var telEl=document.getElementById('ws-'+weqN+'-'+role+'-tel-'+n);
+    var eduEl=document.getElementById('ws-'+weqN+'-'+role+'-edu-'+n);
+    rows.push({
+      name:name,
+      role:roleEl?roleEl.value:'',
+      lic:licEl?licEl.value:'',
+      org:orgEl?orgEl.value:'',
+      tel:telEl?telEl.value:'',
+      edu:eduEl?eduEl.textContent:''
+    });
+  });
+  return rows;
+}
+
+function tci(id){var el=document.getElementById(id);if(!el)return;var cb=el.querySelector('input[type=checkbox]');if(cb)el.classList.toggle('on',cb.checked);}
+function toggleEtcInput(wrapId,show){var el=document.getElementById(wrapId);if(el)el.style.display=show?'block':'none';if(!show){var inp=el&&el.querySelector('input[type=text]');if(inp)inp.value='';} }
+function gv(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+function sv(id,v){var el=document.getElementById(id);if(el)el.value=(v==null)?'':v;}
+function gcb(id){var el=document.getElementById(id);if(!el)return false;var cb=el.querySelector('input[type=checkbox]');return cb?cb.checked:false;}
+function scb(id,v){var el=document.getElementById(id);if(!el)return;var cb=el.querySelector('input[type=checkbox]');if(cb){cb.checked=!!v;el.classList.toggle('on',!!v);}}
+function showSc(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function toast(msg,isErr){
+  var t=document.getElementById('toast-el');
+  if(!t){t=document.createElement('div');t.id='toast-el';t.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;border-radius:10px;font-size:14px;font-weight:600;z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;color:#fff;';document.body.appendChild(t);}
+  t.textContent=msg;t.style.background=isErr?'#c0392b':'#003F72';t.style.opacity='1';
+  setTimeout(function(){t.style.opacity='0';},2600);
+}
+function saveLocal(d){try{localStorage.setItem(SKEY,JSON.stringify(d));return true;}catch(e){toast('저장 실패: '+e.message,true);return false;}}
+function loadLocal(){try{var r=localStorage.getItem(SKEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+
+function collectAll(){
+  return{
+    biz:{name:gv('bizName'),addr:gv('bizAddr'),ceo:gv('bizCeo'),no:gv('bizNo'),safetyMgr:gv('safetyMgr'),safetyTel:gv('safetyTel')},
+    members:collectMembers(),
+    equipment:{list:collectEquipments()},
+    savedAt:new Date().toISOString()
+  };
+}
+
+function fillForm(d){
+  sv('bizName',d.biz.name);sv('bizAddr',d.biz.addr);sv('bizCeo',d.biz.ceo);sv('bizNo',d.biz.no);sv('safetyMgr',d.biz.safetyMgr);sv('safetyTel',d.biz.safetyTel);
+  loadMembersToForm(d.members||[]);
+  loadEquipmentsToForm((d.equipment&&d.equipment.list)||[]);
+}
+
+function fillWork(d){
+  sv('w-subcon',d.biz.name);
+  roleRowCount={};
+  /* 장비 선택박스 초기화 (장비별 투입인원 섹션도 카드 안에 함께 초기화됨) */
+  var rl=document.getElementById('weq-row-list');if(rl)rl.innerHTML='';
+  weqRowCount=0;
+  seqCount={};
+  var sw=document.getElementById('seq-wrap');if(sw)sw.innerHTML='';
+  routeImgData={};
+  hazardOverride={};
+  inspState={};
+  inspDetailOpen={};
+  /* 서명 초기화 */
+  for(var si=1;si<=5;si++){
+    signs[si]={name:'',img:''};
+    sv('sgname'+si,'');
+    var mini=document.getElementById('sgcanvas'+si);
+    if(mini){var mctx=mini.getContext('2d');mctx.clearRect(0,0,mini.width,mini.height);}
+    var btn=document.getElementById('sgbtn'+si);
+    if(btn){btn.classList.remove('signed');btn.innerHTML='✏️<br>서명';}
+  }
+}
+
+
+function updateMeta(d){
+  var el=document.getElementById('splash-meta');if(!d||!d.biz||!d.biz.name){el.textContent='';return;}
+  var date=new Date(d.savedAt).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+  el.textContent=d.biz.name+' · 마지막 저장 '+date;
+}
+
+function goOb(step){
+  [0,1,2].forEach(function(i){document.getElementById('ob'+i).style.display=i===step?'block':'none';var el=document.getElementById('ost'+i);el.classList.remove('active','done');if(i<step)el.classList.add('done');if(i===step)el.classList.add('active');});
+  document.getElementById('ob-prog').style.width=([33,66,100][step])+'%';window.scrollTo(0,0);
+}
+function obNext(cur){if(cur===0&&!gv('bizName')){toast('업체명은 필수 항목입니다',true);return;}goOb(cur+1);}
+function obPrev(cur){goOb(cur-1);}
+function obFinish(){
+  if(!gv('bizName')){toast('업체명은 필수 항목입니다',true);return;}
+  /* 장비 종류 미선택 항목 확인 (점검표 매칭을 위해 권장) */
+  var emptyTypeCards=document.querySelectorAll('#ob-eq-list > div[id^="eq-item-"]');
+  var hasEmptyType=false;
+  emptyTypeCards.forEach(function(c){
+    var n=c.id.replace('eq-item-','');
+    var nameEl=document.getElementById('eq-name-'+n);
+    var typeEl=document.getElementById('eq-type-'+n);
+    if(nameEl&&nameEl.value.trim()&&typeEl&&!typeEl.value){hasEmptyType=true;}
+  });
+  if(hasEmptyType){toast('장비 종류를 선택하지 않은 항목이 있습니다. 종류를 선택해주세요',true);return;}
+  var btn=document.getElementById('save-btn');btn.disabled=true;btn.textContent='저장 중...';
+  var d=collectAll();var ok=saveLocal(d);
+  btn.disabled=false;btn.innerHTML='💾 저장 완료';
+  if(!ok)return;updateMeta(d);toast(isEdit?'회사 정보가 수정되었습니다':'회사 정보가 저장되었습니다');
+  setTimeout(function(){showSc('sc-splash');},700);
+}
+function goEdit(){
+  isEdit=true;
+  /* 먼저 화면 전환 → DOM 활성화 */
+  showSc('sc-onboard');
+  document.getElementById('ob-title').textContent='회사 정보 수정';
+  var d=loadLocal();
+  /* 멤버 목록 초기화 */
+  memberCount=0;
+  var membersWrap=document.getElementById('ob-members-wrap');
+  if(membersWrap)membersWrap.innerHTML='';
+  /* 장비 목록 초기화 */
+  eqOrder.eq=[];
+  var eqWrap=document.getElementById('eq-cards-wrap');
+  if(eqWrap)eqWrap.innerHTML='<div class="empty-hint" id="eq-empty"><div class="eh-icon">👆</div>장비를 선택하면<br>제원 입력란이 나타납니다</div>';
+  ['굴착기','덤프트럭','이동식크레인','지게차','로더','기타'].forEach(function(k){scb('eq-'+k,false);});
+  /* 데이터 채우기 */
+  if(d)fillForm(d);
+  goOb(0);
+}
+function onStart(){
+  var d=loadLocal();
+  if(!d){
+    toast('회사 정보를 먼저 등록해주세요',true);
+    isEdit=false;
+    showSc('sc-onboard');
+    setTimeout(function(){
+      document.getElementById('ob-title').textContent='회사 정보 등록';
+      eqOrder.eq=[];
+      memberCount=0;
+      var mw=document.getElementById('ob-members-wrap');if(mw)mw.innerHTML='';
+      goOb(0);
+    },50);
+    return;
+  }
+  fillWork(d);
+  goStep(0);
+  showSc('sc-work');
+}
+function onPreset(){var d=loadLocal();renderPreset(d);showSc('sc-preset');}
+
+function goStep(n){
+  [0,1,2,3].forEach(function(i){document.getElementById('ws'+i).style.display=i===n?'block':'none';var el=document.querySelectorAll('.step-item')[i];el.classList.remove('active','done');if(i<n)el.classList.add('done');if(i===n)el.classList.add('active');});
+  document.getElementById('work-prog').style.width=((n+1)/4*100)+'%';
+  if(n===2){renderInspChecklist();renderHazardSection();renderRouteSection();renderSeqSection();}
+  if(n===3)buildSumm();window.scrollTo(0,0);
+}
+
+function makeCard(key,num,pfx){
+  var c=EQ_CFG[key];var fh='';
+  c.fields.forEach(function(f,i){
+    var fid=pfx+'f_'+key+'_'+i;var inp='';
+    if(f[1]==='ins'){
+      /* 보험가입여부: 가입/미가입 체크박스 + 가입 시 보험사명 입력 */
+      var cbId_y=fid+'_y';var cbId_n=fid+'_n';var insId=fid+'_ins';
+      inp='<div style="display:flex;flex-direction:column;gap:10px;">'+
+          '<div style="display:flex;gap:10px;">'+
+          '<label class="ci" id="'+cbId_y+'" style="flex:1;" onclick="insToggle(\''+key+'\','+i+',\'y\',\''+pfx+'\')">'+
+          '<input type="checkbox" id="'+cbId_y+'_cb" style="width:22px;height:22px;accent-color:#005596;"><span>가입</span></label>'+
+          '<label class="ci" id="'+cbId_n+'" style="flex:1;" onclick="insToggle(\''+key+'\','+i+',\'n\',\''+pfx+'\')">'+
+          '<input type="checkbox" id="'+cbId_n+'_cb" style="width:22px;height:22px;accent-color:#005596;"><span>미가입</span></label>'+
+          '</div>'+
+          '<div id="'+insId+'_wrap" style="display:none;">'+
+          '<input type="text" id="'+insId+'" placeholder="보험사명 입력 (예: 한국보험)" style="font-size:16px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;min-height:52px;">'+
+          '</div>'+
+          '</div>';
+    } else if(f[1]==='sel'){
+      inp='<select id="'+fid+'"><option value="">선택</option>';f[2].split('|').forEach(function(o){inp+='<option>'+o+'</option>';});inp+='</select>';
+    } else if(f[1]==='num'){
+      inp='<input type="number" id="'+fid+'" placeholder="'+f[2]+'" step="0.1" min="0">';
+    } else {
+      inp='<input type="text" id="'+fid+'" placeholder="'+f[2]+'">';
+    }
+    fh+='<div class="f"><label>'+f[0]+'</label>'+inp+'</div>';
+  });
+  var ah='';
+  if(c.att){ah='<div class="divider"></div><div class="sub-label">작업 장치 선택</div>';c.att.forEach(function(a,i){var aid=pfx+'a_'+key+'_'+i;ah+='<label class="ci" id="'+aid+'"><input type="checkbox" onchange="tci(\''+aid+'\')"><span>'+a+'</span></label>';});}
+  var ih='';
+  if(c.insp){ih='<div class="divider"></div><div class="sub-label">방호장치 점검</div>';c.insp.forEach(function(item){ih+='<div class="insp-row"><div class="insp-lbl">'+item+'</div><div class="insp-ctrl"><select class="insp-sel"><option>정상</option><option>비정상</option></select><input type="text" class="insp-note" placeholder="이상 시 조치내용"></div></div>';});}
+  var div=document.createElement('div');div.className='eq-card';div.id=pfx+'card_'+key;
+  div.innerHTML='<div class="eq-head"><div class="eq-head-left">'+c.icon+' '+key+'</div><span class="eq-badge" id="'+pfx+'badge_'+key+'">장비 '+num+'</span></div><div class="eq-body">'+fh+ah+ih+'</div>';
+  return div;
+}
+
+function insToggle(key,fieldIdx,choice,pfx){
+  var fid=pfx+'f_'+key+'_'+fieldIdx;
+  var cbY=document.getElementById(fid+'_y_cb');
+  var cbN=document.getElementById(fid+'_n_cb');
+  var lblY=document.getElementById(fid+'_y');
+  var lblN=document.getElementById(fid+'_n');
+  var wrap=document.getElementById(fid+'_ins_wrap');
+  if(choice==='y'){
+    if(cbY)cbY.checked=true;
+    if(cbN)cbN.checked=false;
+    if(lblY)lblY.classList.add('on');
+    if(lblN)lblN.classList.remove('on');
+    if(wrap)wrap.style.display='block';
+  }else{
+    if(cbY)cbY.checked=false;
+    if(cbN)cbN.checked=true;
+    if(lblY)lblY.classList.remove('on');
+    if(lblN)lblN.classList.add('on');
+    if(wrap)wrap.style.display='none';
+  }
+}
+
+function getInsVal(key,fieldIdx,pfx){
+  var fid=pfx+'f_'+key+'_'+fieldIdx;
+  var cbY=document.getElementById(fid+'_y_cb');
+  var cbN=document.getElementById(fid+'_n_cb');
+  var insEl=document.getElementById(fid+'_ins');
+  if(cbY&&cbY.checked)return '가입|'+(insEl?insEl.value:'');
+  if(cbN&&cbN.checked)return '미가입|';
+  return '|';
+}
+
+function setInsVal(key,fieldIdx,pfx,val){
+  if(!val)return;
+  var parts=val.split('|');
+  var status=parts[0];
+  var insName=parts[1]||'';
+  var fid=pfx+'f_'+key+'_'+fieldIdx;
+  var insEl=document.getElementById(fid+'_ins');
+  if(status==='가입'){
+    insToggle(key,fieldIdx,'y',pfx);
+    if(insEl)insEl.value=insName;
+  }else if(status==='미가입'){
+    insToggle(key,fieldIdx,'n',pfx);
+  }
+}
+
+/* 지하매설물 해당/미해당 토글 */
+function ugToggle(cbId,noteId){
+  tci(cbId);
+  var checked=gcb(cbId);
+  var noteEl=document.getElementById(noteId);
+  if(noteEl)noteEl.style.display=checked?'block':'none';
+}
+
+/* STEP3 장비 선택 시 회사 정보에서 자동 불러오기 */
+function weqToggleWithPreset(key,cb){
+  var lbl=document.getElementById('weq-'+key);lbl.classList.toggle('on',cb.checked);
+  var wrap=document.getElementById('weq-wrap');
+  if(cb.checked){
+    eqOrder.weq.push(key);
+    var hint=document.getElementById('weq-empty');if(hint)hint.remove();
+    wrap.appendChild(makeCard(key,eqOrder.weq.length,'weq'));
+    /* 회사 정보에서 해당 장비 데이터 불러오기 */
+    var preset=loadLocal();
+    if(preset&&preset.equipment&&preset.equipment.specs&&preset.equipment.specs[key]){
+      var sp=preset.equipment.specs[key];
+      EQ_CFG[key].fields.forEach(function(f,i){
+        if(f[1]==='ins'){
+          setInsVal(key,i,'weq',sp.fields&&sp.fields[i]!=null?sp.fields[i]:'');
+        } else {
+          sv('weqf_'+key+'_'+i,(sp.fields&&sp.fields[i]!=null)?sp.fields[i]:'');
+        }
+      });
+      if(EQ_CFG[key].att&&sp.att){
+        EQ_CFG[key].att.forEach(function(a,ai){scb('weqa_'+key+'_'+ai,!!sp.att[ai]);});
+      }
+      toast(key+' 회사 정보를 불러왔습니다 ✓');
+    }
+  } else {
+    eqOrder.weq=eqOrder.weq.filter(function(k){return k!==key;});
+    var old=document.getElementById('weqcard_'+key);if(old)old.remove();
+    if(eqOrder.weq.length===0){wrap.innerHTML='<div class="empty-hint" id="weq-empty"><div class="eh-icon">👆</div>장비를 선택하면<br>제원 입력란이 나타납니다</div>';}
+    eqOrder.weq.forEach(function(k,i){var b=document.getElementById('weqbadge_'+k);if(b)b.textContent='장비 '+(i+1);});
+  }
+}
+
+function eqToggle(key,cb,wrapId,pfx){
+  var ord=eqOrder[pfx];var wrap=document.getElementById(wrapId);
+  if(cb.checked){
+    ord.push(key);var hint=document.getElementById(pfx===('eq')?'eq-empty':'weq-empty');if(hint)hint.remove();
+    wrap.appendChild(makeCard(key,ord.length,pfx));
+  }else{
+    eqOrder[pfx]=ord.filter(function(k){return k!==key;});
+    var old=document.getElementById(pfx+'card_'+key);if(old)old.remove();
+    if(eqOrder[pfx].length===0){wrap.innerHTML='<div class="empty-hint" id="'+(pfx==='eq'?'eq':'weq')+'-empty"><div class="eh-icon">👆</div>장비를 선택하면<br>제원 입력란이 나타납니다</div>';}
+    eqOrder[pfx].forEach(function(k,i){var b=document.getElementById(pfx+'badge_'+k);if(b)b.textContent='장비 '+(i+1);});
+  }
+}
+
+/* ══════════════════════════════════════════════
+   작업순서별 위험요인·제거대책 3단계 연쇄 데이터
+   작업내용 → 위험분류 → 위험요인 → 제거대책
+   ══════════════════════════════════════════════ */
+var SEQ_DATA={
+  '굴착기 반입·이동':{
+    '④ 부딪힘':{
+      risks:[
+        '경로상 작업자 혼재로 충돌 위험',
+        '야간·협소구간 이동 중 시야 불량으로 충돌 위험'
+      ],
+      fixes:{
+        '경로상 작업자 혼재로 충돌 위험':[
+          '작업 전 후방영상장치 작동 여부 확인',
+          '차량 이동통로 및 작업자 보행통로 구분 철저',
+          '유도자 배치'
+        ],
+        '야간·협소구간 이동 중 시야 불량으로 충돌 위험':[
+          '유도자 배치 및 조명시설 확보',
+          '서행 운전 (20km/h 이내)',
+          '이동 경로 사전 파악'
+        ]
+      }
+    },
+    '③ 깔림':{
+      risks:[
+        '지반 침하·경사로 굴착기 전도 위험'
+      ],
+      fixes:{
+        '지반 침하·경사로 굴착기 전도 위험':[
+          '이동 전 지반 지내력 및 경사 확인',
+          '필요 시 철판 설치 등 지반 보강',
+          '서행 운전'
+        ]
+      }
+    },
+    '⑨ 감전':{
+      risks:[
+        '가공전선 접촉 위험'
+      ],
+      fixes:{
+        '가공전선 접촉 위험':[
+          '이동 전 가공전선 위치 확인 및 이격거리 확보',
+          '방호관 설치 또는 한전 협의 후 이설',
+          '작업지휘자 배치 및 접촉 금지'
+        ]
+      }
+    }
+  },
+  '굴착 작업':{
+    '⑤ 맞음':{
+      risks:[
+        '버킷 등 작업장치 변경 시 낙하 위험',
+        '굴착기 버킷 연결부 탈락 위험'
+      ],
+      fixes:{
+        '버킷 등 작업장치 변경 시 낙하 위험':[
+          '안전핀 등 잠금장치 점검·확인',
+          '변경·수리작업 시 작업 중단',
+          '작업 반경 내 출입금지 조치'
+        ],
+        '굴착기 버킷 연결부 탈락 위험':[
+          '버킷이탈 방지핀 설치',
+          '자동 퀵커플러 설치',
+          '작업 전 연결부 상태 점검'
+        ]
+      }
+    },
+    '④ 부딪힘':{
+      risks:[
+        '붐·암 등 선회반경 내 충돌 위험'
+      ],
+      fixes:{
+        '붐·암 등 선회반경 내 충돌 위험':[
+          '관계 근로자 외 출입금지 조치',
+          '유도자 배치',
+          '선회 반경 내 접근 통제'
+        ]
+      }
+    },
+    '⑥ 무너짐':{
+      risks:[
+        '굴착면 상부에서 토사 낙하 위험',
+        '굴착면 상부 적재 토사 중량으로 법면 무너짐'
+      ],
+      fixes:{
+        '굴착면 상부에서 토사 낙하 위험':[
+          '굴착면 단부구간 안전난간대 설치',
+          '굴착 작업 시 상부 작업자 대피',
+          '토사 비산 방지 조치'
+        ],
+        '굴착면 상부 적재 토사 중량으로 법면 무너짐':[
+          '법면 상단 근접 자재 적재 금지',
+          '최소 2m 이상 이격거리 확보',
+          '굴착면 기울기 기준 준수'
+        ]
+      }
+    },
+    '⑦ 끼임':{
+      risks:[
+        '지하매설물 파손 위험'
+      ],
+      fixes:{
+        '지하매설물 파손 위험':[
+          '굴착 전 지하매설물 사전 확인',
+          '도면 검토 및 탐지 장비 활용',
+          '매설물 인근 수작업 전환'
+        ]
+      }
+    }
+  },
+  '분쇄 작업':{
+    '⑤ 맞음':{
+      risks:[
+        '브레이커 등 작업장치 변경 시 낙하 위험',
+        '파쇄 파편 비산 위험'
+      ],
+      fixes:{
+        '브레이커 등 작업장치 변경 시 낙하 위험':[
+          '안전핀 등 잠금장치 점검·확인',
+          '변경·수리작업 시 작업 중단',
+          '작업 반경 내 출입금지'
+        ],
+        '파쇄 파편 비산 위험':[
+          '방호판 설치 및 보호구 착용',
+          '작업 반경 내 출입금지 조치',
+          '보안경·안전모 착용 철저'
+        ]
+      }
+    },
+    '④ 부딪힘':{
+      risks:[
+        '선회반경 내 충돌 위험'
+      ],
+      fixes:{
+        '선회반경 내 충돌 위험':[
+          '관계 근로자 외 출입금지 조치',
+          '유도자 배치',
+          '작업 반경 표시 및 접근 통제'
+        ]
+      }
+    },
+    '⑰ 소음':{
+      risks:[
+        '소음·진동으로 인한 건강 피해'
+      ],
+      fixes:{
+        '소음·진동으로 인한 건강 피해':[
+          '작업시간 제한 (1일 8시간 이내)',
+          '방진·방음 보호구 착용',
+          '인근 주민 사전 공지 및 민원 관리'
+        ]
+      }
+    }
+  },
+  '자재 인양 작업':{
+    '③ 깔림':{
+      risks:[
+        '인양작업 시 굴착기 전도 위험'
+      ],
+      fixes:{
+        '인양작업 시 굴착기 전도 위험':[
+          '인양능력표 등 작업설명서 준수',
+          '정격하중 초과 인양 금지',
+          '아웃트리거 설치 및 지반 지내력 확인'
+        ]
+      }
+    },
+    '⑤ 맞음':{
+      risks:[
+        '인양물 낙하 위험',
+        '줄걸이 용구(와이어로프 등) 불량으로 인한 낙하',
+        '형상에 맞지 않는 달기구 사용으로 낙하',
+        '중량물 줄걸이 방법 부적정으로 낙하'
+      ],
+      fixes:{
+        '인양물 낙하 위험':[
+          '인양구간 하부 출입금지 조치',
+          '훅 해지장치 설치 여부 확인',
+          '신호수 배치 및 신호방법 사전 협의'
+        ],
+        '줄걸이 용구(와이어로프 등) 불량으로 인한 낙하':[
+          '작업 전 와이어로프·슬링벨트 상태 점검',
+          '손상·변형된 줄걸이 용구 즉시 교체',
+          '안전계수 기준 준수'
+        ],
+        '형상에 맞지 않는 달기구 사용으로 낙하':[
+          '클램프·체인슬링 등 결박 용구 적정성 확인',
+          '제조사 작업설명서에 따른 달기구 선정',
+          '사전 결박 상태 확인'
+        ],
+        '중량물 줄걸이 방법 부적정으로 낙하':[
+          '무게중심·형상에 따른 2줄 또는 4줄 걸이 적용',
+          '인양 전 시험 인양 실시 (약 30cm)',
+          '줄걸이 각도 60° 이내 유지'
+        ]
+      }
+    }
+  },
+  '굴착기 반출·이동':{
+    '④ 부딪힘':{
+      risks:[
+        '경로상 작업자 혼재로 충돌 위험',
+        '후진 시 후방 작업자 부딪힘'
+      ],
+      fixes:{
+        '경로상 작업자 혼재로 충돌 위험':[
+          '차량 이동통로 및 작업자 보행통로 구분 철저',
+          '유도자 배치',
+          '서행 운전'
+        ],
+        '후진 시 후방 작업자 부딪힘':[
+          '후방영상장치 작동 확인',
+          '후진 경보장치 정상 작동 확인',
+          '후진 시 유도자 배치'
+        ]
+      }
+    },
+    '③ 깔림':{
+      risks:[
+        '차량 이동통로 지반 침하로 전도 위험'
+      ],
+      fixes:{
+        '차량 이동통로 지반 침하로 전도 위험':[
+          '이동 경로 지반 상태 사전 확인',
+          '철판 설치 등 보강 조치',
+          '서행 운전 (20km/h 이내)'
+        ]
+      }
+    }
+  },
+  '트럭 반입·이동':{
+    '④ 부딪힘':{
+      risks:[
+        '현장 진입로 미구획으로 근로자·차량 충돌 위험',
+        '작업장소 주정차 중 후진 이동 시 근로자 부딪힘 위험',
+        '세륜시설 이용 시 차량 부딪힘 위험'
+      ],
+      fixes:{
+        '현장 진입로 미구획으로 근로자·차량 충돌 위험':[
+          '근로자 및 차량 진입로 구획',
+          '신호수 배치 및 출입 통제'
+        ],
+        '작업장소 주정차 중 후진 이동 시 근로자 부딪힘 위험':[
+          '관계 근로자 외 출입금지 조치',
+          '유도자 배치',
+          '후방카메라·후사경 작동 확인'
+        ],
+        '세륜시설 이용 시 차량 부딪힘 위험':[
+          '유도자 배치 및 신호방법 준수',
+          '세륜시설 주변 보행자 통제'
+        ]
+      }
+    },
+    '② 넘어짐':{
+      risks:[
+        '굴착단부·경사지 도로 지반 붕괴로 차량 전복 위험',
+        '운전석 이탈 상태에서 차량 미끄러져 전복 위험'
+      ],
+      fixes:{
+        '굴착단부·경사지 도로 지반 붕괴로 차량 전복 위험':[
+          '운행경로 지반상태 조사 후 보강',
+          '필요 시 가드레일 설치',
+          '가설도로 폭 확보'
+        ],
+        '운전석 이탈 상태에서 차량 미끄러져 전복 위험':[
+          '운전석 이탈 시 주차브레이크 체결',
+          '경사면 고임목 설치',
+          '시동키 분리'
+        ]
+      }
+    }
+  },
+  '트럭 점검':{
+    '⑦ 끼임':{
+      risks:[
+        '덤프트럭 하부 적재함 점검 시 적재함 하강으로 끼임 위험'
+      ],
+      fixes:{
+        '덤프트럭 하부 적재함 점검 시 적재함 하강으로 끼임 위험':[
+          '적재함 하부 점검 시 안전지주·안전블록 설치 후 점검',
+          '작업지휘자 지정 및 작업순서 결정',
+          '수리·점검 시 운전 정지'
+        ]
+      }
+    }
+  },
+  '트럭 상·하차 작업':{
+    '① 떨어짐':{
+      risks:[
+        '적재함 위에서 덮개 씌우기 등 작업 중 바닥으로 떨어짐 위험'
+      ],
+      fixes:{
+        '적재함 위에서 덮개 씌우기 등 작업 중 바닥으로 떨어짐 위험':[
+          '차량 상부 고소작업 시 안전대·안전모 착용',
+          '가급적 크레인·리프트·지게차 등 사용',
+          '적재함 위 작업 최소화'
+        ]
+      }
+    },
+    '⑤ 맞음':{
+      risks:[
+        '적재함에서 떨어진 잔토·자재에 주변 근로자 맞음 위험'
+      ],
+      fixes:{
+        '적재함에서 떨어진 잔토·자재에 주변 근로자 맞음 위험':[
+          '적재함 덮개를 닫고 견고히 고정 후 이동',
+          '작업지휘자 확인',
+          '차량 제원을 준수하여 적재'
+        ]
+      }
+    }
+  }
+};
+
+function getWorkTypes(work){
+  if(!SEQ_DATA[work])return [];
+  return Object.keys(SEQ_DATA[work]);
+}
+function getRisks(work,type){
+  if(!SEQ_DATA[work]||!SEQ_DATA[work][type])return [];
+  return SEQ_DATA[work][type].risks||[];
+}
+function getFixes(work,type,risk){
+  if(!SEQ_DATA[work]||!SEQ_DATA[work][type])return [];
+  var fixes=SEQ_DATA[work][type].fixes||{};
+  return fixes[risk]||[];
+}
+
+/* ══════════════════════════════════════════════
+   장비종류별 출력 데이터
+   4.기계장비개요및점검사항 / 재해유형별안전조치 / 작업안전점검표
+   ══════════════════════════════════════════════ */
+var EQUIP_DATA={
+  '굴착기(백호)':{
+    docTitle:'굴착기 작업계획서',
+    docSub:'- 차량계 건설기계 / 중량물 취급작업 -',
+    lifting:true,
+    overview:function(){
+      var h='';
+      h+='<tr><th class="lbl tl">작업장치</th><td>☐버킷 &nbsp; ☐브레이커 &nbsp; ☐인양용 달기구 &nbsp; ☐크램셸 &nbsp; ☐기타()</td></tr>';
+      h+='<tr><th class="lbl tl">사용설명서</th><td>☑유 &nbsp; ☐무(조치:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) &nbsp;&nbsp; ☐특이사항()</td></tr>';
+      h+='<tr><th class="lbl tl">작동상태</th><td>브레이크/클러치/붐·암/선회/권상 &nbsp;&nbsp; ☑정상 &nbsp; ☐비정상(조치:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</td></tr>';
+      var items=['훅 해지장치','작업장치 이탈방지용 안전핀','후사경, 후미등, 후진경보장치','후방영상표시장치(후방카메라 등)','좌석 안전띠'];
+      h+='<tr><th class="lbl tl" rowspan="'+items.length+'">방호장치</th>';
+      items.forEach(function(item,i){
+        if(i>0)h+='<tr>';
+        h+='<td>'+item+'</td><td>☑정상 &nbsp; ☐비정상(조치:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</td></tr>';
+      });
+      return h;
+    },
+    hazards:[
+      {g:'굴착기에\n맞음/부딪힘/끼임',t:'맞음',c:'버킷, 압쇄기 등 작업장치에 맞음',s:'▸안전핀 등 잠금장치 점검·확인'},
+      {g:'',t:'부딪힘',c:'후진하는 굴착기에 부딪힘',s:'▸후사경, 후방영상장치 점검·확인'},
+      {g:'',t:'부딪힘',c:'선회하는 굴착기 붐·버킷에 부딪힘',s:'▸선회 반경 내 출입금지 조치 (또는 유도자 배치)'},
+      {g:'',t:'끼임',c:'벽 등 구조물과 굴착기 사이에 작업자 끼임',s:'▸출입금지 조치(또는 유도자 배치)'},
+      {g:'굴착기 전도',t:'깔림',c:'넘어진 굴착기에 운전원 깔림',s:'▸좌석 안전띠 착용 철저'},
+      {g:'',t:'뒤집힘',c:'넘어진 굴착기에 작업자 깔림',s:'▸연약지반 보강 및 도로폭 유지\n▸갑작스런 출발·정지·선회 지양'},
+      {g:'지장물,\n구조물 등 붕괴',t:'맞음',c:'철거 중 넘어진 구조물에 맞음',s:'▸철거대상 구축물 안전성 평가'},
+      {g:'',t:'무너짐',c:'사면·암반 등 굴착면 붕괴로 매몰',s:'▸굴착면 기울기 준수'},
+      {g:'용도 외 사용',t:'떨어짐',c:'버킷에 탑승한 작업자 떨어짐',s:'▸고소작업대 등 전용 기계·장비 사용\n▸승차석 외 탑승 금지'},
+      {g:'중량물에 맞음',t:'맞음',c:'인양 중 중량물이 떨어져 맞음',s:'▸제조사 작업설명서, 인양능력표 준수\n▸출입금지 조치(또는 유도자 배치)\n▸로프 등 줄걸이 용구 상태 점검\n▸훅 해지장치 설치 여부 확인 및 점검'}
+    ],
+    inspection:{
+      title:'굴착기 작업안전 점검표',
+      secs:[
+        {g:'운전자\n자격',rows:['1. 굴착기 운전자의 적정 자격*을 확인한다.\n   * 3톤 미만: 소형건설기계 조종교육 이수\n     3톤 이상: 건설기계조종사면허(굴착기)']},
+        {g:'기계\n검사',rows:['2. 법정* 필수 검사를 받았는지 확인한다.\n   * 「건설기계관리법」제13조 등']},
+        {g:'운전\n시작 전\n조치',rows:[
+          '3. 굴착기 운행경로 및 작업 방법을 고려하여 작업계획을 수립하고, 작업지휘자를 지정한다.',
+          '4. 작업장소의 지형 및 지반상태를 확인하고,\n   굴착기가 넘어질 우려가 없도록 조치한다.',
+          '5. 전조등, 후방영상장치가 정상 작동하는지 확인하고, 후사경의 설치상태가 양호한지 점검한다.',
+          '6. 작업장소에 작업자의 출입을 통제하거나, 유도자를 배치하여 작업자가 부딪히지 않도록 유도한다.',
+          '7. 운전자는 안전띠를 착용한다.'
+        ]},
+        {g:'작업 중\n조치',rows:[
+          '8. 버킷 등 작업장치 이탈방지용 안전핀을 체결한다.',
+          '9. 굴착기 버킷에 작업자의 탑승을 금지한다.',
+          '10. 인양작업 방법은 제조사의 작업설명서를 따른다.'
+        ]},
+        {g:'인양작업\n조치',rows:[
+          '11. 인양작업 전에는 굴착기의 정격하중과 퀵커플러, 달기구에 해지장치 설치 여부를 확인한다.',
+          '12. 인양작업은 침하 우려가 없는 평평한 장소에서 하고, 화물의 무게는 정격하중을 넘지 않도록 한다.',
+          '13. 인양물 인근에 작업자의 출입을 통제하거나, 유도자를 배치하여 작업자가 부딪히지 않도록 한다.'
+        ]},
+        {g:'운전자\n이탈 시',rows:['14. 운전석 이탈 시 버킷은 지상에 내려놓고, 시동키는 차에서 분리하여야 한다.']},
+        {g:'수리 등\n점검 시',rows:['15. 수리·점검 시 붐·암 등이 갑자기 내려오지 않도록 안전지지대 및 블록을 사용한다.']}
+      ]
+    }
+  },
+  '덤프트럭':{
+    docTitle:'트럭 작업계획서',
+    docSub:'- 덤프트럭(차량계 건설기계), 화물자동차 등(차량계 하역운반기계) -',
+    lifting:false,
+    overview:function(){
+      var h='';
+      h+='<tr><th class="lbl tl">차량 종류</th><td>☑덤프트럭 &nbsp; ☐화물자동차( 형식 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ) &nbsp; ☐특수운반차량(트레일러, 윙바디 등)</td></tr>';
+      h+='<tr><th class="lbl tl">작동상태</th><td>브레이크/클러치/유압장치/적재함 &nbsp;&nbsp; ☑정상 &nbsp; ☐비정상(조치:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</td></tr>';
+      var items=['좌석 안전띠','후사경 / 후방영상표시장치','전조등 / 후미등 / 후진경보장치','안전블록 / 안전지주 / 쐐기','급강하 방지장치 / 유압 밸브','적재함 고정철물 / 로프 / 사다리'];
+      h+='<tr><th class="lbl tl" rowspan="'+items.length+'">방호장치</th>';
+      items.forEach(function(item,i){
+        if(i>0)h+='<tr>';
+        h+='<td>'+item+'</td><td>☑정상 &nbsp; ☐비정상(조치:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</td></tr>';
+      });
+      return h;
+    },
+    hazards:[
+      {g:'트럭\n이동',t:'부딪힘',c:'후진하는 트럭에 작업자 부딪힘',s:'▸작업 전 후방카메라, 후사경 확인\n▸작업구간 출입금지 및 유도자 배치'},
+      {g:'',t:'부딪힘',c:'경사면에 주차한 트럭이 갑자기 움직이면서 운전원 부딪힘',s:'▸주정차 시 시동 및 브레이크 확인\n▸경사면 주정차 시 고임목 등 사용'},
+      {g:'',t:'깔림',c:'운행 중인 트럭이 갓길 경사면 아래로 굴러떨어져 운전원 깔림',s:'▸도로 폭 유지, 다이크 설치 등 지반보강\n▸좌석안전띠 착용'},
+      {g:'적재함',t:'맞음',c:'적재함에서 떨어지는 토사, 자재 등에 하부 작업자 맞음',s:'▸차량 제원을 준수하여 토사 적재\n▸운반 중 적재함 덮개 설치'},
+      {g:'',t:'떨어짐',c:'적재함 위에서 중량물을 로프 등 결속작업 중이던 작업자 떨어짐\n적재함 위에서 자재 정리작업 중이던 작업자 떨어짐',s:'▸적재함 위에서 작업 금지(가급적 크레인, 리프트, 지게차 등을 사용)\n▸불가피하게 적재함 위에서 작업할 경우, 안전대 체결 등 추락방지 조치'},
+      {g:'',t:'떨어짐',c:'이동하는 트럭 적재함에서 떨어짐',s:'▸적재함에 작업자 태운 채로 이동 금지'},
+      {g:'',t:'끼임',c:'적재함이 급강하하여 하부 수리·점검 작업자 끼임',s:'▸작업지휘자 지정 및 작업순서 결정\n▸적재함 하부 안전블록 등을 사용하여 갑작스러운 하강 방지'}
+    ],
+    inspection:{
+      title:'덤프트럭 작업안전 점검표',
+      secs:[
+        {g:'운전자\n자격',rows:['1. 운전자의 적정 자격*여부를 확인한다.\n   * 건설기계조종사면허, 1종 대형면허']},
+        {g:'기계\n검사',rows:['2. 법정* 필수 검사를 받았는지 확인한다.\n   * 「자동차관리법」제43조 등\n   * 「건설기계관리법」제13조 등']},
+        {g:'작업 전\n조치',rows:[
+          '3. 운행경로 및 작업방법 등을 고려한 작업계획을 수립하고, 작업지휘자를 지정한다.',
+          '4. 상하차 장소, 운행경로의 지형 및 지반 상태를 확인하고 트럭이 넘어지지 않도록 조치한다.',
+          '5. 가설도로는 무너지지 않도록 견고하게 설치하고, 차량이 굴러떨어지지 않도록 도로 폭을 확보한다.',
+          '6. 제동장치·조종장치, 하역장치·유압장치의 기능 및 바퀴의 이상 유무를 점검한다.',
+          '7. 후진 경보장치, 후방카메라 등의 정상 작동 여부를 확인한다.'
+        ]},
+        {g:'운행 및\n작업 중\n조치',rows:[
+          '8. 운행경로에 작업자의 출입을 통제하거나 유도자를 배치하여 작업자가 부딪히지 않도록 한다.',
+          '9. 화물 적재함에는 작업자의 탑승을 금지하고, 부득이 탑승하는 경우 추락방지 조치를 한다.',
+          '10. 적재함 덮개를 고정하여 토사 등의 잔여물이 떨어지지 않도록 조치한다.',
+          '11. 현장 내 제한속도를 표시하고 준수토록 한다.',
+          '12. 운전자는 안전벨트를 착용한다.'
+        ]},
+        {g:'수리 등\n점검 시',rows:[
+          '13. 주정차 시 브레이크를 체결하고, 시동키를 분리하며, 경사면에는 고임목을 설치한다.',
+          '14. 수리·점검 시 안전블록, 안전지주 등을 사용하여 적재함 등의 갑작스러운 하강을 방지한다.'
+        ]}
+      ]
+    }
+  }
+};
+
+/* 등록된 데이터가 없는 장비종류 → 굴착기 기준 적용(대체), 단 제목은 해당 장비명으로 */
+function getEquipData(type){
+  var base=EQUIP_DATA[type]||EQUIP_DATA['굴착기(백호)'];
+  if(EQUIP_DATA[type])return base;
+  /* 데이터 미등록 장비: 굴착기 본문을 빌려쓰되 제목/부제는 해당 장비명으로 표시 */
+  var clone=Object.assign({},base);
+  clone.docTitle=type+' 작업계획서';
+  clone.docSub='- 차량계 건설기계 / 중량물 취급작업 -';
+  return clone;
+}
+function isEquipDataAvailable(type){
+  return !!EQUIP_DATA[type];
+}
+
+/* SEQ_DATA의 작업내용 → 해당 장비종류 매핑 (운행경로 표 장비별 필터링용) */
+var WORK_TO_TYPE={
+  '굴착기 반입·이동':'굴착기(백호)',
+  '굴착 작업':'굴착기(백호)',
+  '분쇄 작업':'굴착기(백호)',
+  '자재 인양 작업':'굴착기(백호)',
+  '굴착기 반출·이동':'굴착기(백호)',
+  '트럭 반입·이동':'덤프트럭',
+  '트럭 점검':'덤프트럭',
+  '트럭 상·하차 작업':'덤프트럭'
+};
+
+/* ══════════════════════════════════════════════
+   건설기계 작업안전 점검 체크리스트 (STEP4)
+   ══════════════════════════════════════════════ */
+var inspState={};       /* key: "type__sec__row" -> {status:'ok'|'bad', note:''} */
+var inspDetailOpen={};  /* key: type -> true/false (자세히 보기 여부) */
+
+function inspKey(type,si,ri){return type+'__'+si+'__'+ri;}
+
+/* 장비 종류별 전체 항목 수 */
+function inspCountAll(type){
+  var ed=getEquipData(type);
+  var n=0;
+  ed.inspection.secs.forEach(function(sec){n+=sec.rows.length;});
+  return n;
+}
+function inspCountChecked(type){
+  var ed=getEquipData(type);
+  var n=0;
+  ed.inspection.secs.forEach(function(sec,si){
+    sec.rows.forEach(function(row,ri){
+      if(inspState[inspKey(type,si,ri)])n++;
+    });
+  });
+  return n;
+}
+
+/* STEP3에서 선택된 장비 종류 목록 (등장 순서 유지) */
+function getUsedTypes(){
+  var rows=getWeqRows();
+  var types=[];
+  rows.forEach(function(r){
+    /* type이 비어있는 장비(회사 정보에서 종류 미선택)도 누락되지 않도록 굴착기로 폴백 */
+    var t=r.type||'굴착기(백호)';
+    if(t&&types.indexOf(t)===-1)types.push(t);
+  });
+  if(types.length===0)types=['굴착기(백호)'];
+  return types;
+}
+
+/* STEP4 진입 시 호출 — 선택 장비별 점검 카드 렌더링 */
+function renderInspChecklist(){
+  var wrap=document.getElementById('insp-check-wrap');
+  if(!wrap)return;
+  var types=getUsedTypes();
+  var h='';
+  types.forEach(function(type){
+    var ed=getEquipData(type);
+    var total=inspCountAll(type);
+    var checked=inspCountChecked(type);
+    var open=!!inspDetailOpen[type];
+    h+='<div class="insp-doc-card">';
+    h+='<div class="insp-doc-title">🔧 '+ed.inspection.title+'</div>';
+    h+='<div class="insp-doc-actions">';
+    h+='<button class="btn btn-outline" onclick="inspBulkCheck(\''+type+'\')">✅ 일괄 체크 (모두 적정)</button>';
+    h+='<button class="btn btn-ghost" onclick="toggleInspDetail(\''+type+'\')">'+(open?'간략히 보기':'자세히 보기')+'</button>';
+    h+='</div>';
+    h+='<div class="insp-summary"><span>점검 진행</span><strong id="insp-count-'+type+'">'+checked+' / '+total+'</strong></div>';
+    if(open){
+      h+='<div style="margin-top:10px;">';
+      ed.inspection.secs.forEach(function(sec,si){
+        sec.rows.forEach(function(row,ri){
+          var key=inspKey(type,si,ri);
+          var st=inspState[key];
+          var statusOk=st&&st.status==='ok';
+          var statusBad=st&&st.status==='bad';
+          h+='<div class="insp-item">';
+          h+='<div class="insp-item-grp">'+sec.g.replace(/\n/g,' ')+'</div>';
+          h+='<div class="insp-item-text">'+row+'</div>';
+          h+='<div class="insp-item-btns">';
+          h+='<button class="insp-btn ok'+(statusOk?' active':'')+'" onclick="setInspStatus(\''+type+'\','+si+','+ri+',\'ok\')">✓ 적정</button>';
+          h+='<button class="insp-btn bad'+(statusBad?' active':'')+'" onclick="setInspStatus(\''+type+'\','+si+','+ri+',\'bad\')">✕ 부적정</button>';
+          h+='</div>';
+          h+='<div class="insp-item-note" id="insp-note-wrap-'+type+'-'+si+'-'+ri+'" style="display:'+(statusBad?'block':'none')+';">';
+          h+='<input type="text" id="insp-note-'+type+'-'+si+'-'+ri+'" placeholder="조치사항을 입력해 주세요" value="'+((st&&st.note)||'')+'" oninput="setInspNote(\''+type+'\','+si+','+ri+',this.value)">';
+          h+='</div>';
+          h+='</div>';
+        });
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  wrap.innerHTML=h;
+}
+
+/* 일괄 체크 (모두 적정) */
+function inspBulkCheck(type){
+  var ed=getEquipData(type);
+  ed.inspection.secs.forEach(function(sec,si){
+    sec.rows.forEach(function(row,ri){
+      inspState[inspKey(type,si,ri)]={status:'ok',note:''};
+    });
+  });
+  toast(ed.inspection.title+' 전체 항목을 적정으로 체크했습니다 ✓');
+  renderInspChecklist();
+}
+
+/* 간략히/자세히 토글 */
+function toggleInspDetail(type){
+  inspDetailOpen[type]=!inspDetailOpen[type];
+  renderInspChecklist();
+}
+
+/* 개별 항목 적정/부적정 설정 */
+function setInspStatus(type,si,ri,status){
+  var key=inspKey(type,si,ri);
+  var prev=inspState[key]||{note:''};
+  inspState[key]={status:status,note:status==='ok'?'':prev.note};
+  /* 부적정이면 조치사항 입력란 표시, 적정이면 숨김 */
+  var noteWrap=document.getElementById('insp-note-wrap-'+type+'-'+si+'-'+ri);
+  if(noteWrap)noteWrap.style.display=(status==='bad')?'block':'none';
+  /* 버튼 active 클래스만 갈아끼우고 전체 리렌더는 피해서 입력 포커스 유지 */
+  var card=noteWrap?noteWrap.closest('.insp-item'):null;
+  if(card){
+    var okBtn=card.querySelector('.insp-btn.ok');
+    var badBtn=card.querySelector('.insp-btn.bad');
+    if(okBtn)okBtn.classList.toggle('active',status==='ok');
+    if(badBtn)badBtn.classList.toggle('active',status==='bad');
+  }
+  var countEl=document.getElementById('insp-count-'+type);
+  if(countEl)countEl.textContent=inspCountChecked(type)+' / '+inspCountAll(type);
+}
+
+/* 부적정 항목 조치사항 입력 */
+function setInspNote(type,si,ri,note){
+  var key=inspKey(type,si,ri);
+  if(!inspState[key])inspState[key]={status:'bad',note:''};
+  inspState[key].note=note;
+}
+
+/* STEP3 진입 시 호출 — 장비종류별 작업순서 카드 렌더링 */
+function renderSeqSection(){
+  var wrap=document.getElementById('seq-wrap');
+  if(!wrap)return;
+  seqCount={};   /* 카드 재생성 시 각 장비별 카운터 초기화 */
+  var types=getUsedTypes();
+  var h='';
+  types.forEach(function(type){
+    var safeId=type.replace(/[^a-zA-Z0-9가-힣]/g,'_');
+    h+='<div class="seq-doc-card">';
+    h+='<div class="seq-doc-title">🔧 '+type+'</div>';
+    h+='<div id="seq-wrap-'+safeId+'"></div>';
+    h+='<button class="btn btn-outline" style="margin-top:8px;" onclick="addSeq(\''+type+'\')">+ '+type+' 작업순서 추가</button>';
+    h+='</div>';
+  });
+  wrap.innerHTML=h;
+  /* 기존 블록이 없으면 각 장비마다 기본 1개 추가 (복원 데이터 우선) */
+  types.forEach(function(type){
+    var safeId=type.replace(/[^a-zA-Z0-9가-힣]/g,'_');
+    var c=document.getElementById('seq-wrap-'+safeId);
+    if(!c)return;
+    var restored=window._restoredSeqData&&window._restoredSeqData[type];
+    if(restored&&restored.length){
+      restored.forEach(function(sv2){
+        addSeq(type);
+        var n=type+'_'+seqCount[type];
+        var workSel=document.getElementById('seq-work-'+n);
+        if(workSel&&sv2.work){
+          workSel.value=sv2.work;
+          seqStep1(n);
+          setTimeout(function(nn,sv3){return function(){
+            var typeSel=document.getElementById('seq-type-'+nn);
+            if(typeSel&&sv3.type){typeSel.value=sv3.type;seqStep2(nn);}
+            setTimeout(function(){
+              var riskSel=document.getElementById('seq-risk-'+nn);
+              if(riskSel&&sv3.risk){riskSel.value=sv3.risk;seqStep3(nn);}
+              setTimeout(function(){
+                var fixSel=document.getElementById('seq-fix-'+nn);
+                if(fixSel&&sv3.fix)fixSel.value=sv3.fix;
+              },50);
+            },50);
+          };}(n,sv2),50);
+        }
+      });
+    }else{
+      if(c.children.length===0)addSeq(type);
+    }
+  });
+  window._restoredSeqData=null;
+}
+
+function addSeq(type){
+  seqCount[type]=(seqCount[type]||0)+1;
+  var n=type+'_'+seqCount[type];
+  var safeId=type.replace(/[^a-zA-Z0-9가-힣]/g,'_');
+  /* 이 장비에 해당하는 작업내용만 옵션으로 표시 (+ 직접입력) */
+  var workOpts='';
+  Object.keys(SEQ_DATA).forEach(function(k){
+    var mapped=WORK_TO_TYPE[k];
+    if(!mapped||mapped===type){
+      workOpts+='<option value="'+k+'">'+k+'</option>';
+    }
+  });
+  var d=document.createElement('div');d.className='seq-block';d.id='seq-'+n;
+  d.dataset.equip=type;
+  d.innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'+
+    '<div class="seq-num" style="margin-bottom:0;">'+(seqCount[type])+'번째 작업순서</div>'+
+    '<button onclick="document.getElementById(\'seq-'+n+'\').remove();" style="background:none;border:none;font-size:20px;color:#aaa;cursor:pointer;padding:4px;">✕</button>'+
+    '</div>'+
+    '<div class="f"><label>① 작업 내용(순서)</label>'+
+    '<select id="seq-work-'+n+'" onchange="seqStep1(\''+n+'\')" style="font-size:16px;min-height:52px;">'+
+    '<option value="">작업 내용을 선택하세요</option>'+workOpts+
+    '<option value="직접입력">직접 입력</option>'+
+    '</select></div>'+
+    '<div class="f" id="seq-custom-wrap-'+n+'" style="display:none;">'+
+    '<label>직접 입력</label>'+
+    '<input type="text" id="seq-custom-'+n+'" placeholder="작업 내용을 직접 입력하세요" style="font-size:16px;min-height:52px;border:1.5px solid #ddd;border-radius:10px;padding:14px 12px;width:100%;">'+
+    '</div>'+
+    '<div class="f" id="seq-type-wrap-'+n+'" style="display:none;"><label>② 위험 분류</label>'+
+    '<select id="seq-type-'+n+'" onchange="seqStep2(\''+n+'\')" style="font-size:16px;min-height:52px;">'+
+    '<option value="">위험 분류를 선택하세요</option>'+
+    '</select></div>'+
+    '<div class="f" id="seq-risk-wrap-'+n+'" style="display:none;"><label>③ 위험요인</label>'+
+    '<select id="seq-risk-'+n+'" onchange="seqStep3(\''+n+'\')" style="font-size:16px;min-height:52px;">'+
+    '<option value="">위험요인을 선택하세요</option>'+
+    '</select></div>'+
+    '<div class="f" id="seq-fix-wrap-'+n+'" style="display:none;"><label>④ 제거대책</label>'+
+    '<select id="seq-fix-'+n+'" style="font-size:16px;min-height:52px;">'+
+    '<option value="">제거대책을 선택하세요</option>'+
+    '</select></div>';
+  var c=document.getElementById('seq-wrap-'+safeId);
+  if(c)c.appendChild(d);
+}
+
+/* 운행경로 이미지 업로드 */
+var routeImgData={};  /* key: 장비종류 -> dataURL */
+
+function handleRouteImg(e,type){
+  var file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  /* 파일 크기 제한: 10MB */
+  if(file.size>10*1024*1024){toast('이미지 파일이 너무 큽니다 (최대 10MB)',true);return;}
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    routeImgData[type]=ev.target.result;
+    var imgEl=document.getElementById('route-img-el-'+type);
+    var previewEl=document.getElementById('route-img-preview-'+type);
+    var emptyEl=document.getElementById('route-img-empty-'+type);
+    if(imgEl)imgEl.src=routeImgData[type];
+    if(previewEl)previewEl.style.display='block';
+    if(emptyEl)emptyEl.style.display='none';
+  };
+  reader.readAsDataURL(file);
+  /* input 초기화 — 같은 파일 재선택 허용 */
+  e.target.value='';
+}
+
+function clearRouteImg(type){
+  delete routeImgData[type];
+  var imgEl=document.getElementById('route-img-el-'+type);
+  var previewEl=document.getElementById('route-img-preview-'+type);
+  var emptyEl=document.getElementById('route-img-empty-'+type);
+  if(imgEl)imgEl.src='';
+  if(previewEl)previewEl.style.display='none';
+  if(emptyEl)emptyEl.style.display='block';
+}
+
+/* STEP3 진입 시 호출 — 선택된 장비종류별 운행경로 업로드 카드 렌더링 */
+function renderRouteSection(){
+  var wrap=document.getElementById('route-wrap');
+  if(!wrap)return;
+  var types=getUsedTypes();
+  var h='';
+  types.forEach(function(type){
+    var has=!!routeImgData[type];
+    h+='<div class="route-doc-card">';
+    h+='<div class="route-doc-title">🔧 '+type+'</div>';
+    h+='<input type="file" id="route-img-input-'+type+'" accept="image/*" style="display:none;" onchange="handleRouteImg(event,\''+type+'\')">';
+    h+='<button class="btn btn-outline" style="margin-bottom:10px;" onclick="document.getElementById(\'route-img-input-'+type+'\').click()">📁 갤러리에서 이미지 선택</button>';
+    h+='<div id="route-img-preview-'+type+'" style="display:'+(has?'block':'none')+';">';
+    h+='<div style="position:relative;border:1.5px solid #005596;border-radius:12px;overflow:hidden;margin-bottom:8px;">';
+    h+='<img id="route-img-el-'+type+'" src="'+(has?routeImgData[type]:'')+'" alt="운행경로 도면" style="width:100%;max-height:280px;object-fit:contain;display:block;background:#f8f8f8;">';
+    h+='<button onclick="clearRouteImg(\''+type+'\')" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.55);color:#fff;border:none;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>';
+    h+='</div><div style="font-size:12px;color:#005596;text-align:center;">✓ 이미지가 업로드되었습니다.</div></div>';
+    h+='<div id="route-img-empty-'+type+'" style="display:'+(has?'none':'block')+';border:2px dashed #ddd;border-radius:12px;padding:24px 16px;text-align:center;color:#bbb;">';
+    h+='<div style="font-size:30px;margin-bottom:8px;">🗺️</div><div style="font-size:13px;">업로드된 이미지가 없습니다</div></div>';
+    h+='</div>';
+  });
+  wrap.innerHTML=h;
+}
+
+/* ══════════════════════════
+   재해유형별 안전조치 (STEP3) - 장비종류별 카드 + 안전조치 수정 가능
+   ══════════════════════════ */
+var hazardOverride={};  /* key: type__idx -> 수정된 안전조치 텍스트 */
+
+function renderHazardSection(){
+  var wrap=document.getElementById('hazard-wrap');
+  if(!wrap)return;
+  var types=getUsedTypes();
+  var h='';
+  types.forEach(function(type){
+    var ed=getEquipData(type);
+    h+='<div class="hazard-doc-card">';
+    h+='<div class="hazard-doc-title">🔧 '+type+'</div>';
+    ed.hazards.forEach(function(hz,idx){
+      var key=type+'__'+idx;
+      var noteVal=hazardOverride[key]!=null?hazardOverride[key]:hz.s.replace(/^▸/,'').replace(/\n/g,' ');
+      var groupLabel=(hz.g||'').replace(/\n/g,' ')||hz.t;
+      h+='<div class="insp-row"><div class="insp-lbl">'+groupLabel+' — '+hz.c+'</div>';
+      h+='<div class="insp-ctrl"><input type="text" class="insp-note" value="'+noteVal.replace(/"/g,'&quot;')+'" onchange="setHazardNote(\''+type+'\','+idx+',this.value)"></div></div>';
+    });
+    h+='</div>';
+  });
+  wrap.innerHTML=h;
+}
+
+function setHazardNote(type,idx,val){
+  hazardOverride[type+'__'+idx]=val;
+}
+
+/* STEP3 진입 시 — 기존 작업순서 블록들의 작업내용 옵션을 현재 선택된 장비 목록으로 새로고침 (선택값은 유지) */
+function refreshSeqWorkOptions(){
+  var usedTypes=getUsedTypes();
+  var grouped={};
+  Object.keys(SEQ_DATA).forEach(function(k){
+    var t=WORK_TO_TYPE[k]||'공통';
+    if(!grouped[t])grouped[t]=[];
+    grouped[t].push(k);
+  });
+  var workOpts='';
+  usedTypes.forEach(function(type){
+    if(grouped[type]&&grouped[type].length){
+      workOpts+='<optgroup label="🔧 '+type+'">';
+      grouped[type].forEach(function(k){workOpts+='<option value="'+k+'">'+k+'</option>';});
+      workOpts+='</optgroup>';
+    }
+  });
+  if(grouped['공통']&&grouped['공통'].length){
+    workOpts+='<optgroup label="공통">';
+    grouped['공통'].forEach(function(k){workOpts+='<option value="'+k+'">'+k+'</option>';});
+    workOpts+='</optgroup>';
+  }
+  document.querySelectorAll('#seq-wrap .seq-block').forEach(function(bl){
+    var sel=bl.querySelector('select[id^="seq-work-"]');
+    if(!sel)return;
+    var curVal=sel.value;
+    sel.innerHTML='<option value="">작업 내용을 선택하세요</option>'+workOpts+'<option value="직접입력">직접 입력</option>';
+    sel.value=curVal;
+    var n=sel.id.replace('seq-work-','');
+    seqStep1(n);
+  });
+}
+
+
+function removeSeq(id){
+  var el=document.getElementById(id);if(el)el.remove();
+}
+
+/* 1단계: 작업내용 선택 → 위험분류 목록 업데이트 */
+function seqStep1(n){
+  var work=document.getElementById('seq-work-'+n).value;
+  var customWrap=document.getElementById('seq-custom-wrap-'+n);
+  customWrap.style.display=(work==='직접입력')?'flex':'none';
+
+  /* 이 작업내용이 어느 건설기계 문서에 배치되는지 표시 */
+  var targetEl=document.getElementById('seq-target-'+n);
+  if(targetEl){
+    var mappedType=WORK_TO_TYPE[work];
+    if(mappedType){
+      targetEl.textContent='📍 '+mappedType+' 문서에 배치됩니다';
+      targetEl.style.display='block';
+    }else if(work&&work!=='직접입력'){
+      targetEl.textContent='📍 모든 건설기계 문서에 공통 배치됩니다';
+      targetEl.style.display='block';
+    }else{
+      targetEl.style.display='none';
+    }
+  }
+
+  var typeWrap=document.getElementById('seq-type-wrap-'+n);
+  var riskWrap=document.getElementById('seq-risk-wrap-'+n);
+  var fixWrap=document.getElementById('seq-fix-wrap-'+n);
+  var typeSel=document.getElementById('seq-type-'+n);
+  var riskSel=document.getElementById('seq-risk-'+n);
+  var fixSel=document.getElementById('seq-fix-'+n);
+
+  /* 하위 초기화 */
+  riskWrap.style.display='none';
+  fixWrap.style.display='none';
+  riskSel.innerHTML='<option value="">위험요인을 선택하세요</option>';
+  fixSel.innerHTML='<option value="">제거대책을 선택하세요</option>';
+
+  if(!work||work==='직접입력'){typeWrap.style.display='none';return;}
+
+  var types=getWorkTypes(work);
+  typeSel.innerHTML='<option value="">위험 분류를 선택하세요</option>'+
+    types.map(function(t){return '<option value="'+t+'">'+t+'</option>';}).join('');
+  typeWrap.style.display='block';
+}
+
+/* 2단계: 위험분류 선택 → 위험요인 목록 업데이트 */
+function seqStep2(n){
+  var work=document.getElementById('seq-work-'+n).value;
+  var type=document.getElementById('seq-type-'+n).value;
+  var riskWrap=document.getElementById('seq-risk-wrap-'+n);
+  var fixWrap=document.getElementById('seq-fix-wrap-'+n);
+  var riskSel=document.getElementById('seq-risk-'+n);
+  var fixSel=document.getElementById('seq-fix-'+n);
+
+  fixWrap.style.display='none';
+  fixSel.innerHTML='<option value="">제거대책을 선택하세요</option>';
+
+  if(!type){riskWrap.style.display='none';return;}
+
+  var risks=getRisks(work,type);
+  riskSel.innerHTML='<option value="">위험요인을 선택하세요</option>'+
+    risks.map(function(r){return '<option value="'+r+'">'+r+'</option>';}).join('');
+  riskWrap.style.display='block';
+}
+
+/* 3단계: 위험요인 선택 → 제거대책 목록 업데이트 */
+function seqStep3(n){
+  var work=document.getElementById('seq-work-'+n).value;
+  var type=document.getElementById('seq-type-'+n).value;
+  var risk=document.getElementById('seq-risk-'+n).value;
+  var fixWrap=document.getElementById('seq-fix-wrap-'+n);
+  var fixSel=document.getElementById('seq-fix-'+n);
+
+  if(!risk){fixWrap.style.display='none';return;}
+
+  var fixes=getFixes(work,type,risk);
+  fixSel.innerHTML='<option value="">제거대책을 선택하세요</option>'+
+    fixes.map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('');
+  fixWrap.style.display='block';
+}
+
+/* 출력용: seq-block에서 선택값 읽기 */
+function getSeqVal(bl){
+  var workSel=bl.querySelector('select[id^="seq-work-"]');
+  var typeSel=bl.querySelector('select[id^="seq-type-"]');
+  var riskSel=bl.querySelector('select[id^="seq-risk-"]');
+  var fixSel=bl.querySelector('select[id^="seq-fix-"]');
+  var customInp=bl.querySelector('input[id^="seq-custom-"]');
+  var w=workSel?workSel.value:'';
+  if(w==='직접입력'&&customInp)w=customInp.value;
+  return{
+    work:w,
+    type:typeSel?typeSel.value:'',
+    risk:riskSel?riskSel.value:'',
+    fix:fixSel?fixSel.value:''
+  };
+}
+
+function buildSumm(){
+  var rows=[['공사명',gv('w-proj')],['발행번호',gv('w-docno')],['도급인',gv('w-contractor')],['수급인',gv('w-subcon')],['작업명',gv('w-wname')],['작업 장소',gv('w-loc')],['작업 기간',gv('w-sdate')+' ~ '+gv('w-edate')],['작업 시간',gv('w-stime')+' ~ '+gv('w-etime')]];
+  var h='';rows.forEach(function(r){var v=r[1]?r[1].trim():'';if(v&&v!=='~'&&v!==' ~ '){h+='<div class="info-row"><span class="info-lbl">'+r[0]+'</span><span class="info-val">'+v+'</span></div>';}});
+  document.getElementById('summ-wrap').innerHTML=h||'<div style="color:#aaa;font-size:13px;padding:8px 0;">STEP 1~4 내용을 입력해주세요.</div>';
+}
+
+/* ══════════════════════════
+   서명 패드 (캔버스 수기서명)
+   ══════════════════════════ */
+function sv2sign(n){
+  signs[n].name=gv('sgname'+n);
+}
+
+function openSignModal(n,role){
+  currentSignIdx=n;
+  document.getElementById('sign-modal-title').textContent=role+' 서명';
+  var modal=document.getElementById('sign-modal');
+  modal.classList.add('open');
+  var canvas=document.getElementById('sign-modal-canvas');
+  /* 캔버스 실제 픽셀 크기를 표시 크기에 맞춤 (고해상도) */
+  var rect=canvas.getBoundingClientRect();
+  var dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr;
+  canvas.height=rect.height*dpr;
+  var ctx=canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+  ctx.lineWidth=2.5;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  ctx.strokeStyle='#1a1a1a';
+  ctx.fillStyle='#fff';
+  ctx.fillRect(0,0,rect.width,rect.height);
+  /* 기존 서명 있으면 불러오기 */
+  if(signs[n].img){
+    var img=new Image();
+    img.onload=function(){ctx.drawImage(img,0,0,rect.width,rect.height);};
+    img.src=signs[n].img;
+  }
+  bindSignEvents(canvas,ctx);
+}
+
+function closeSignModal(){
+  document.getElementById('sign-modal').classList.remove('open');
+  currentSignIdx=null;
+}
+
+function clearSignModal(){
+  var canvas=document.getElementById('sign-modal-canvas');
+  var ctx=canvas.getContext('2d');
+  var rect=canvas.getBoundingClientRect();
+  var dpr=window.devicePixelRatio||1;
+  ctx.fillStyle='#fff';
+  ctx.fillRect(0,0,rect.width,rect.height);
+}
+
+function saveSignModal(){
+  if(currentSignIdx==null)return;
+  var n=currentSignIdx;
+  var canvas=document.getElementById('sign-modal-canvas');
+  var dataURL=canvas.toDataURL('image/png');
+  signs[n].img=dataURL;
+  /* 숨겨진 데이터 캔버스에 저장 (출력용) */
+  var hidden=document.getElementById('sgcanvas'+n);
+  if(hidden){
+    var hctx=hidden.getContext('2d');
+    hctx.clearRect(0,0,hidden.width,hidden.height);
+    var img=new Image();
+    img.onload=function(){
+      hctx.fillStyle='#fff';
+      hctx.fillRect(0,0,hidden.width,hidden.height);
+      hctx.drawImage(img,0,0,hidden.width,hidden.height);
+    };
+    img.src=dataURL;
+  }
+  /* 서명 버튼 상태 변경 */
+  var btn=document.getElementById('sgbtn'+n);
+  if(btn){btn.classList.add('signed');btn.innerHTML='✅<br>완료';}
+  closeSignModal();
+  toast('서명이 저장되었습니다 ✓');
+}
+
+function bindSignEvents(canvas,ctx){
+  function getPos(e){
+    var rect=canvas.getBoundingClientRect();
+    var x,y;
+    if(e.touches&&e.touches.length){
+      x=e.touches[0].clientX-rect.left;
+      y=e.touches[0].clientY-rect.top;
+    }else{
+      x=e.clientX-rect.left;
+      y=e.clientY-rect.top;
+    }
+    return{x:x,y:y};
+  }
+  function start(e){
+    e.preventDefault();
+    signDrawing=true;
+    var p=getPos(e);
+    signLastX=p.x;signLastY=p.y;
+  }
+  function move(e){
+    if(!signDrawing)return;
+    e.preventDefault();
+    var p=getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(signLastX,signLastY);
+    ctx.lineTo(p.x,p.y);
+    ctx.stroke();
+    signLastX=p.x;signLastY=p.y;
+  }
+  function end(e){signDrawing=false;}
+
+  /* 기존 리스너 제거 후 재등록 (중복 방지) */
+  canvas.onmousedown=start;
+  canvas.onmousemove=move;
+  canvas.onmouseup=end;
+  canvas.onmouseleave=end;
+  canvas.ontouchstart=start;
+  canvas.ontouchmove=move;
+  canvas.ontouchend=end;
+}
+
+
+function renderPreset(d){
+  var w=document.getElementById('preset-wrap');
+  if(!d){
+    w.innerHTML='<div style="text-align:center;padding:3rem 1rem;color:#aaa;font-size:14px;">저장된 회사 정보가 없습니다<br><span style="font-size:13px;margin-top:6px;display:block;">홈에서 회사 정보 수정을 눌러 등록해주세요</span></div>';
+    return;
+  }
+  var members=d.members||[];
+  var date=new Date(d.savedAt).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+
+  /* 업체 정보 */
+  var html='<div class="sec"><div class="sec-title"><span class="sec-icon">🏢</span>업체 정보</div>';
+  html+=ir('업체명',d.biz.name)+ir('주소',d.biz.addr)+ir('대표자',d.biz.ceo)+ir('사업자번호',d.biz.no)+ir('안전담당자',d.biz.safetyMgr)+ir('담당자 연락처',d.biz.safetyTel);
+  html+='</div>';
+
+  /* 인원 현황 */
+  var eduLabels=['특별교육','건설업 기초안전보건교육','기타 자격 관련 교육','안전보건 특별교육'];
+  html+='<div class="sec"><div class="sec-title"><span class="sec-icon">👥</span>인원 현황 <span style="font-size:12px;font-weight:400;color:#888;">총 '+members.length+'명</span></div>';
+  if(!members.length){
+    html+='<div style="color:#aaa;font-size:13px;padding:8px 0;">등록된 인원이 없습니다.</div>';
+  } else {
+    members.forEach(function(m,i){
+      if(i>0)html+='<div class="divider"></div>';
+      html+='<div style="margin-bottom:4px;">';
+      html+='<div style="font-size:13px;font-weight:600;color:#005596;margin-bottom:8px;">'+(i+1)+'. '+m.name+(m.role?' <span style="color:#888;font-weight:400;">('+m.role+')</span>':'')+'</div>';
+      if(m.lic)html+=ir('면허/자격',m.lic);
+      if(m.org)html+=ir('소속',m.org);
+      if(m.tel)html+=ir('연락처',m.tel);
+      var eduDone=(m.edu||[]).map(function(v,ei){return v?eduLabels[ei]:null;}).filter(Boolean);
+      if(eduDone.length){
+        html+='<div style="margin-top:6px;"><span style="font-size:12px;color:#666;">교육이수: </span>'+eduDone.map(function(e){return '<span class="tag" style="font-size:11px;padding:2px 8px;">'+e+'</span>';}).join('')+'</div>';
+      }
+      html+='</div>';
+    });
+  }
+  html+='</div>';
+
+  /* 장비 제원 */
+  var eqList2=(d.equipment&&d.equipment.list)||[];
+  var eqH='<div style="margin-bottom:10px;">'+eqList2.map(function(e){return '<span class="tag">'+(e.name||e.type||'장비')+'</span>';}).join('')+'</div>';
+  eqList2.forEach(function(e){
+    if(e.name)eqH+=ir(e.name,e.reg?(e.reg+(e.maker?' · '+e.maker:'')):e.maker||'');
+  });
+  html+='<div class="sec"><div class="sec-title"><span class="sec-icon">🏗️</span>장비 제원 <span style="font-size:12px;font-weight:400;color:#888;">총 '+eqList2.length+'대</span></div>'+eqH;
+  html+='<div style="padding-top:10px;margin-top:4px;border-top:1px solid #efefef;font-size:12px;color:#aaa;">마지막 저장: '+date+'</div></div>';
+
+  w.innerHTML=html;
+}
+
+function ir(label,val){if(!val)return '';return '<div class="info-row"><span class="info-lbl">'+label+'</span><span class="info-val">'+val+'</span></div>';}
+
+function chk(v){return v?'☑':'☐';}
+function val(v){return (v&&v.trim&&v.trim())?v:'&nbsp;';}
+
+function buildPrintHTML(d){
+  if(!d)return '<p style="padding:20pt;text-align:center;">저장된 회사 정보가 없습니다.</p>';
+  var now=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+
+  /* ── 공통 데이터 미리 계산 (모든 장비 문서에서 공유) ── */
+  var weqRows=getWeqRows().map(function(eqr){
+    /* type 미선택(회사 정보 등록 시 종류 선택 누락) 장비도 굴착기로 정규화하여 누락 방지 */
+    if(!eqr.type)eqr.type='굴착기(백호)';
+    return eqr;
+  });
+  var usedTypes=[];
+  weqRows.forEach(function(eqr){
+    var t=eqr.type||'';
+    if(t&&usedTypes.indexOf(t)===-1)usedTypes.push(t);
+  });
+  if(usedTypes.length===0)usedTypes=['굴착기(백호)'];
+
+  /* 장비별 작업순서 수집 */
+  var seqByType={};
+  document.querySelectorAll('#seq-wrap .seq-block').forEach(function(bl){
+    var type=bl.dataset.equip||'';
+    if(!type)return;
+    if(!seqByType[type])seqByType[type]=[];
+    seqByType[type].push(getSeqVal(bl));
+  });
+
+  var ugItems=[
+    {id:'wug1',txt:'wug1-txt',name:'도시가스'},
+    {id:'wug2',txt:'wug2-txt',name:'통 신 선'},
+    {id:'wug3',txt:'wug3-txt',name:'전&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기'},
+    {id:'wug4',txt:'wug4-txt',name:'상하수도'},
+    {id:'wug5',txt:'wug5-txt',name:'기&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;타'}
+  ];
+
+  var sgOrder=[1,2,5,3,4];
+
+  /* ── 결재란 (공통, 문서마다 반복 출력) ── */
+  function buildApproval(){
+    var h='';
+    h+='<div class="header-row">';
+    h+='<div class="date-block"><table>';
+    h+='<tr><th>작 성 일</th><td>'+now+'</td></tr>';
+    h+='<tr><th>협 의 일</th><td>'+now+'</td></tr>';
+    h+='</table></div>';
+    h+='<div class="approval-block"><table>';
+    h+='<tr><th class="alabel" style="text-align:left;width:16%;">도급인 :</th><th style="width:28%">담당자</th><th style="width:28%">검토</th><th style="width:28%">결재</th></tr>';
+    h+='<tr style="height:24pt;"><td style="font-size:8pt;text-align:center;">'+val(gv('w-contractor'))+'</td><td style="font-size:8pt;text-align:center;">담당자</td><td style="font-size:8pt;text-align:center;">관리감독자</td><td style="font-size:8pt;text-align:center;">사업주</td></tr>';
+    h+='<tr><th class="alabel" style="text-align:left;">수급인 :</th><th>검토자</th><td colspan="2" style="text-align:center;font-size:8pt;">수급인 사업주 &nbsp;(인)</td></tr>';
+    h+='<tr style="height:24pt;"><td style="font-size:8pt;text-align:center;">'+val(d.biz.name)+'</td><th>작성자</th><td colspan="2" style="text-align:center;font-size:8pt;">수급인 담당자 &nbsp;(인)</td></tr>';
+    h+='</table></div></div>';
+    return h;
+  }
+
+  /* ── 1. 작업개요 (공통) ── */
+  function buildOverview(){
+    var h='';
+    h+='<div class="sec-h">1.  작업개요</div>';
+    h+='<table>';
+    h+='<tr><th style="width:13%">작 업 명</th><td style="width:44%">'+val(gv('w-wname'))+'</td><th style="width:10%">작업기간</th><td>'+val(gv('w-sdate'))+' ~ '+val(gv('w-edate'))+'</td></tr>';
+    h+='<tr><th>작업장소</th><td colspan="3">'+val(gv('w-loc'))+'</td></tr>';
+    h+='<tr><th>작업업체/인원</th><td>업체명 : '+val(d.biz.name)+'</td><th>인원</th><td>&nbsp;&nbsp;&nbsp;&nbsp;명</td></tr>';
+    h+='</table>';
+    return h;
+  }
+
+  /* ── 2. 운전원·유도자·작업지휘자 현황 (장비종류별로 해당 장비들의 인원 합산) ── */
+  function buildPersonnelForType(type){
+    var rowsOfType=weqRows.filter(function(eqr){return (eqr.type||'')===type;});
+    var h='<div class="sec-h">2.  운전원, 유도자 및 작업지휘자 현황</div><table>';
+    function roleBlock(role,label){
+      var all=[];
+      rowsOfType.forEach(function(eqr){
+        getRoleRows(eqr.weqN,role).forEach(function(m){all.push(m);});
+      });
+      if(!all.length){
+        h+='<tr><th class="grp">'+label+'</th><td colspan="4" style="color:#aaa;text-align:center;font-size:8pt;">미배정</td></tr>';
+        return;
+      }
+      all.forEach(function(m,ri){
+        h+='<tr>';
+        if(ri===0)h+='<th class="grp" rowspan="'+(all.length*3)+'">'+label+'</th>';
+        h+='<th class="lbl">성 명</th><td style="width:22%">'+val(m.name)+'</td>';
+        h+='<th class="lbl">직 책</th><td>'+val(m.role)+'</td></tr>';
+        h+='<tr><th class="lbl">면 허</th><td>'+val(m.lic)+'</td><th class="lbl">연락처</th><td>'+val(m.tel)+'</td></tr>';
+        h+='<tr><th class="lbl">소 속 / 교육이수</th><td colspan="3">'+val(m.org)+(m.edu?' &nbsp;|&nbsp; '+m.edu:'')+'</td></tr>';
+      });
+    }
+    roleBlock('op','운전원');
+    roleBlock('guide','유도자');
+    roleBlock('lead','작업지휘자');
+    h+='</table>';
+    return h;
+  }
+
+  /* ── 3. 기계·장비 제원 (장비종류별 필터) ── */
+  function buildEquipSpec(type){
+    var rows=weqRows.filter(function(eqr){return (eqr.type||'')===type;});
+    var h='<div class="sec-h">3.  기계 · 장비 제원 &nbsp;[건설기계 등록증 &nbsp; ☑유 &nbsp; ☐무]</div>';
+    if(!rows.length){h+='<table><tr><td style="height:30pt;text-align:center;color:#888;">선택된 장비 없음</td></tr></table>';return h;}
+    rows.forEach(function(eqr,idx){
+      if(idx>0)h+='<div style="margin-top:4pt;"></div>';
+      h+='<table>';
+      h+='<tr><th style="width:18%" class="tl">장비명(모델명)</th><td style="width:32%">'+val(eqr.name)+'</td><th style="width:18%" class="tl">등록번호</th><td>'+val(eqr.reg)+'</td></tr>';
+      h+='<tr><th class="tl">제조사</th><td>'+val(eqr.maker)+'</td><th class="tl">제작연도</th><td>'+val(eqr.year)+'</td></tr>';
+      var insVal=eqr.ins==='가입 ()'||eqr.ins===''?'☐가입 &nbsp; ☐미가입':
+                 eqr.ins&&eqr.ins.indexOf('가입 (')===0?'☑가입 ('+eqr.ins.replace('가입 (','').replace(')','')+')'+'&nbsp; ☐미가입':
+                 '☐가입 &nbsp; ☑미가입';
+      h+='<tr><th class="tl">보험 여부</th><td>'+insVal+'</td><th class="tl">보험 유효기간</th><td>'+val(eqr.insExp)+'</td></tr>';
+      h+='<tr><th class="tl">정기검사일</th><td>'+val(eqr.insp)+'</td><th class="tl">검사 유효기간</th><td>'+val(eqr.inspExp)+'</td></tr>';
+      h+='<tr><th class="tl">정격하중</th><td>'+(eqr.load?eqr.load+' ton':'')+'</td><th class="tl">제한속도</th><td>'+(eqr.speed?eqr.speed+' km/h':'')+'</td></tr>';
+      h+='</table>';
+      h+='<p style="font-size:7.5pt;margin:2pt 0 4pt;padding:3pt 5pt;border:1pt solid #ccc;">[첨부서류] 건설기계 등록·검사증, 운전원 자격·면허 사본, 제조·임대사 사용설명서, 인양능력표, 작업반경도, 기계 대여사항 기록부, 건설기계 수리·보수·점검이력 등</p>';
+    });
+    return h;
+  }
+
+  /* ── 4. 기계·장비 개요 및 점검사항 + 재해유형별 안전조치 (장비종류별) ── */
+  function buildOverviewInspection(type,secNo){
+    var ed=getEquipData(type);
+    var noteTag=isEquipDataAvailable(type)?'':' &nbsp;<span style="font-size:7.5pt;font-weight:400;color:#999;">(전용 양식 준비 중 — 굴착기 기준 적용)</span>';
+    var h='<div class="sec-h">'+secNo+'.  기계 · 장비 개요 및 점검사항'+noteTag+'</div>';
+    h+='<table>'+ed.overview()+'</table>';
+    return h;
+  }
+
+  function buildHazards(type,secNo){
+    var ed=getEquipData(type);
+    var h='<div class="sec-h">'+secNo+'.  재해유형별 안전조치 &nbsp;<span style="font-size:8pt;font-weight:400;">* 필요에 따라 현장에 맞게 수정 또는 추가</span></div>';
+    h+='<table><tr><th style="width:10%">위험</th><th style="width:11%">발생형태</th><th style="width:38%">재해유형</th><th>안전조치</th></tr>';
+    ed.hazards.forEach(function(hz,idx){
+      var key=type+'__'+idx;
+      var sVal=hazardOverride[key]!=null?('▸'+hazardOverride[key]):hz.s;
+      h+='<tr><td class="hz-grp" style="font-size:8pt;white-space:pre-line;">'+hz.g+'</td><td class="hz-grp">'+hz.t+'</td><td class="tl" style="font-size:8.5pt;white-space:pre-line;">'+hz.c+'</td><td class="tl" style="font-size:8pt;white-space:pre-line;">'+sVal+'</td></tr>';
+    });
+    h+='</table>';
+    return h;
+  }
+
+  /* ── 5. 지형·지반 (공통) ── */
+  function buildGround(secNo){
+    var h='<div class="sec-h">'+secNo+'.  작업장소의 지형 · 지반 상태 등 사전 조사내용</div><table>';
+    h+='<tr><th class="gnd-grp" rowspan="6">작업장소의<br>지형·지반<br>상태</th>';
+    h+='<th class="gnd-lbl">지하매설물<br>조사</th>';
+    h+='<td style="font-size:8.5pt;">';
+    ugItems.forEach(function(item,idx){
+      var checked=gcb(item.id);
+      var noteEl=document.getElementById(item.txt);
+      var noteVal=noteEl?noteEl.value.trim():'';
+      if(checked){
+        h+='☑ '+item.name+': <strong>해당</strong> ☐미해당';
+        if(noteVal)h+=' &nbsp;→ 조치사항: <em>'+noteVal+'</em>';
+      } else {
+        h+='☐ '+item.name+': ☐해당 <strong>☑미해당</strong>';
+      }
+      if(idx<ugItems.length-1)h+='<br>';
+    });
+    h+='</td></tr>';
+    h+='<tr><th class="gnd-lbl">작업장소 지형<br>및 지반 상태</th>';
+    h+='<td>';
+    h+='지반종류( '+chk(true)+(gv('w-ground-type')||'모래/일반 흙')+'&nbsp; 연암 &nbsp; 경암 &nbsp; 기타) &nbsp; ☐경사(&nbsp;&nbsp;&nbsp;°)<br>';
+    h+=chk(gcb('wgs1'))+'견고 &nbsp; '+chk(gcb('wgs2'))+'연약 &nbsp; '+chk(gcb('wgs3'))+'동결 &nbsp; ☐특이사항('+(gv('w-ground-note')||'')+')</td></tr>';
+    h+='<tr><th class="gnd-lbl">지하수위 등<br>함수 상태</th>';
+    h+='<td>'+chk(gcb('wgw1'))+'양호 &nbsp; '+chk(gcb('wgw2'))+'불량(조치: '+(gv('w-ground-water')||'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;')+')</td></tr>';
+    h+='<tr><th class="gnd-lbl">필요 지내력 /<br>작업장소 지내력</th>';
+    h+='<td>'+(gv('w-bearing')||'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;')+'</td></tr>';
+    h+='<tr><th class="gnd-lbl">지반 보강방법</th>';
+    h+='<td>'+chk(gcb('wgf1'))+'철판설치 &nbsp; '+chk(gcb('wgf2'))+'지반개량 &nbsp; '+chk(gcb('wgf3'))+'양질토사 &nbsp; '+chk(gcb('wgf4'))+'성토 &nbsp; '+chk(gcb('wgf5'))+'기타()</td></tr>';
+    h+='<tr><th class="gnd-lbl">작업반경 내<br>출입금지 조치</th>';
+    h+='<td>'+chk(gcb('wac1'))+'유도자 &nbsp;&nbsp; '+chk(gcb('wac2'))+'접근방지 로프 &nbsp;&nbsp; '+chk(gcb('wac3'))+'칼라콘 &nbsp;&nbsp; '+chk(gcb('wac4'))+'기타()</td></tr>';
+    h+='<tr><th class="gnd-grp" rowspan="2">주변<br>작업·이동<br>및 지장물<br>간섭</th>';
+    h+='<th class="gnd-lbl">주변 가공전선<br>접촉가능 여부</th>';
+    h+='<td>'+(gv('w-wire')?gv('w-wire'):'☐있음(조치:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) &nbsp;&nbsp; ☑없음')+'</td></tr>';
+    h+='<tr><th class="gnd-lbl">주변 지장물<br>간섭 여부</th>';
+    h+='<td>'+(gv('w-obs')?gv('w-obs'):'☐있음(조치:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) &nbsp;&nbsp; ☑없음')+'</td></tr>';
+    h+='</table>';
+    return h;
+  }
+
+  /* ── 6. (인양작업) 줄걸이 및 중량물 제원 (인양작업 장비만) ── */
+  function buildLifting(secNo){
+    var h='<div class="sec-h">'+secNo+'.  (인양작업) 줄걸이 및 중량물 제원</div><table>';
+    h+='<tr><th rowspan="5" style="width:10%;text-align:center;">줄걸이<br>용구</th>';
+    h+='<th class="lbl">줄걸이 용구</th>';
+    h+='<td colspan="3">'+chk(gcb('wjj1'))+'와이어로프 &nbsp; '+chk(gcb('wjj2'))+'섬유로프 &nbsp; '+chk(gcb('wjj3'))+'체인 &nbsp; '+chk(gcb('wjj4'))+'기타'+(gcb('wjj4')&&gv('wjj4-etc-val')?' ('+gv('wjj4-etc-val')+')':'()')+'</td></tr>';
+    h+='<tr><th class="lbl">보조 용구</th>';
+    h+='<td colspan="3">'+chk(gcb('wbj1'))+'클램프 &nbsp; '+chk(gcb('wbj2'))+'해커 &nbsp; '+chk(gcb('wbj3'))+'체인슬링 &nbsp; '+chk(gcb('wbj4'))+'러그 &nbsp; '+chk(gcb('wbj5'))+'기타'+(gcb('wbj5')&&gv('wbj5-etc-val')?' ('+gv('wbj5-etc-val')+')':'()')+'</td></tr>';
+    h+='<tr><th class="lbl">직경</th><td>'+(gv('w-rope-d')||'__')+' mm</td><th class="lbl">안전작업하중</th><td>'+(gv('w-safe-load')||'0.00')+' ton</td></tr>';
+    h+='<tr><th class="lbl">줄걸이수</th><td>'+(gv('w-rope-n')||'__')+' 개</td><th class="lbl">하중계수(장력)</th><td>&nbsp;</td></tr>';
+    h+='<tr><th class="lbl">안전계수</th><td>'+(gv('w-safe-factor')||'5')+'</td><th class="lbl">최대사용하중</th><td>'+(gv('w-max-load')||'0.0')+' ton<br><span style="font-size:7.5pt;">(안전작업하중×줄수)/하중계수</span></td></tr>';
+    h+='<tr><th rowspan="7" style="text-align:center;">중량물<br>제원</th>';
+    h+='<th class="lbl">품명</th><td colspan="3">'+(gv('w-goods-name')||'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;')+' &nbsp;&nbsp;(단위중량 '+(gv('w-goods-unit')||'&nbsp;&nbsp;&nbsp;&nbsp;')+' Kg)</td></tr>';
+    h+='<tr><th class="lbl">종류</th><td>'+(gv('w-goods-type')||'&nbsp;')+'</td><th class="lbl">중량물 크기</th><td>'+(gv('w-goods-size')||'(가로)x(세로)x(높이) m')+'</td></tr>';
+    h+='<tr><th class="lbl">형상</th><td>'+(gv('w-goods-shape')||'&nbsp;')+'</td><th class="lbl">총중량</th><td>'+(gv('w-goods-total')||'&nbsp;&nbsp;&nbsp;&nbsp;')+' ton</td></tr>';
+    h+='<tr><th class="lbl">인양높이</th><td>'+(gv('w-goods-height')||'&nbsp;&nbsp;&nbsp;&nbsp;')+' m</td><th class="lbl">필요 작업반경</th><td>'+(gv('w-goods-radius')||'&nbsp;&nbsp;&nbsp;&nbsp;')+' m</td></tr>';
+    h+='<tr><th class="lbl" colspan="2">총 양중수량</th><td colspan="2">'+(gv('w-goods-qty')||'&nbsp;&nbsp;&nbsp;&nbsp;')+' (개)</td></tr>';
+    h+='<tr><th class="lbl" colspan="4" style="text-align:center;">【인양 능력 검토 결과】</th></tr>';
+    h+='<tr><td colspan="4">';
+    h+='<table style="margin-bottom:0;font-size:8pt;">';
+    h+='<tr><th style="width:20%">줄걸이 용구</th><th style="width:20%">최대사용하중</th><th style="width:20%">하중(총중량)</th><th style="width:20%">검토결과</th></tr>';
+    h+='<tr><td style="text-align:center;">&nbsp;</td><td style="text-align:center;">&nbsp;</td><td style="text-align:center;">&nbsp;</td><td style="text-align:center;font-style:italic;color:#666;">인양가능/불가</td></tr>';
+    h+='<tr><th>중량물 제원</th><th>정격하중</th><th>하중(총중량)</th><th></th></tr>';
+    h+='<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td style="text-align:center;font-style:italic;color:#666;">인양가능/불가</td></tr>';
+    h+='</table>';
+    h+='</td></tr>';
+    h+='</table>';
+    return h;
+  }
+
+  /* ── 운행경로 및 작업방법 (장비종류별 작업순서 필터) + 서명 ── */
+  function buildRouteAndSign(type,secNo){
+    var h='<div class="sec-h">'+secNo+'-0.  운행경로 및 작업방법 &nbsp;<span style="font-size:8pt;font-weight:400;">* 필요에 따라 현장에 맞게 수정 또는 여러 장 작성</span></div>';
+    h+='<table><tr><th colspan="2" style="text-align:center;">운행경로 및 작업계획 도면</th></tr>';
+    if(routeImgData[type]){
+      h+='<tr><td colspan="2" style="text-align:center;padding:4pt;">';
+      h+='<img src="'+routeImgData[type]+'" alt="운행경로 도면" style="max-width:100%;max-height:200pt;object-fit:contain;">';
+      h+='</td></tr>';
+    }else{
+      h+='<tr><td colspan="2" style="height:80pt;text-align:center;color:#bbb;font-size:9pt;">(현장 도면 첨부)</td></tr>';
+    }
+    h+='<tr><th style="width:30%;text-align:center;">세부 작업방법</th><td style="font-size:8.5pt;">';
+    h+='o 현장 실정에 맞게 작성<br>o 중점관리사항 포함 기재';
+    h+='</td></tr></table>';
+
+    h+='<table>';
+    h+='<tr>';
+    h+='<th style="width:7%;text-align:center;">순서</th>';
+    h+='<th style="width:20%;text-align:center;">작업내용<br>(순서)</th>';
+    h+='<th style="width:37%;text-align:center;">위험요인</th>';
+    h+='<th style="text-align:center;">제거대책</th>';
+    h+='</tr>';
+    /* TBM 행 (모든 장비 문서에 공통 표시) */
+    h+='<tr>';
+    h+='<td style="text-align:center;background:#f5f5f5;font-weight:700;font-size:8pt;" rowspan="3">0<br>TBM</td>';
+    h+='<td style="font-size:8pt;text-align:center;background:#f5f5f5;" rowspan="3">작업 전<br>TBM</td>';
+    h+='<td style="font-size:8pt;">o 작업지휘자·유도자·작업자 각자 임무 확인</td>';
+    h+='<td style="font-size:8pt;">&nbsp;</td>';
+    h+='</tr>';
+    h+='<tr><td style="font-size:8pt;">o 사전 위험성평가 위험요인 공유</td><td>&nbsp;</td></tr>';
+    h+='<tr><td style="font-size:8pt;">o 근로자 보호구 착용상태 확인</td><td>&nbsp;</td></tr>';
+
+    /* 이 장비의 작업순서 목록 */
+    var filtered=seqByType[type]||[];
+    if(filtered.length===0){
+      for(var si=1;si<=3;si++){
+        h+='<tr>';
+        h+='<td style="text-align:center;background:#f5f5f5;font-weight:700;" rowspan="2">'+si+'</td>';
+        h+='<td style="height:20pt;text-align:center;background:#f5f5f5;" rowspan="2">&nbsp;</td>';
+        h+='<td style="height:18pt;">&nbsp;</td><td>&nbsp;</td>';
+        h+='</tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr>';
+      }
+    }else{
+      filtered.forEach(function(sv2,si){
+        var n=si+1;
+        h+='<tr>';
+        h+='<td style="text-align:center;background:#f5f5f5;font-weight:700;font-size:8pt;" rowspan="2">'+n+'</td>';
+        h+='<td style="font-size:8.5pt;text-align:center;background:#f5f5f5;" rowspan="2">'+val(sv2.work)+'</td>';
+        h+='<td style="font-size:8pt;">'+(sv2.type?'<strong>['+sv2.type+']</strong> ':'')+val(sv2.risk)+'</td>';
+        h+='<td style="font-size:8pt;">'+val(sv2.fix)+'</td>';
+        h+='</tr>';
+        h+='<tr><td style="height:8pt;"></td><td></td></tr>';
+      });
+    }
+    h+='</table>';
+
+    if(gv('w-special')){
+      h+='<table><tr><th style="width:16%;text-align:left;">기타 특별사항</th><td>'+gv('w-special')+'</td></tr></table>';
+    }
+
+    /* 서명 */
+    h+='<table class="sign-table" style="margin-top:6pt;">';
+    h+='<tr><th style="width:20%">도급인 담당자</th><th style="width:20%">관리감독자</th><th style="width:20%">도급인 사업주</th><th style="width:20%">수급인 작성자</th><th style="width:20%">수급인 검토자</th></tr>';
+    h+='<tr>';
+    sgOrder.forEach(function(sgi){
+      h+='<td style="font-size:8pt;font-weight:400;padding:3pt;">'+val(signs[sgi].name);
+      if(signs[sgi].img){
+        h+='<br><img src="'+signs[sgi].img+'" style="width:100%;max-height:32pt;object-fit:contain;margin-top:2pt;">';
+      }else{
+        h+='<div style="height:32pt;"></div>';
+      }
+      h+='</td>';
+    });
+    h+='</tr>';
+    h+='<tr><th colspan="3" style="font-size:7.5pt;background:#fff;text-align:left;font-weight:400;">※ 도급인: 도장 또는 서명</th>';
+    h+='<th colspan="2" style="font-size:7.5pt;background:#fff;text-align:left;font-weight:400;">※ 수급인: 서명</th></tr>';
+    h+='</table>';
+    return h;
+  }
+
+  /* ── 작업안전 점검표 (장비종류별) ── */
+  function buildInspection(type,isLast){
+    var ed=getEquipData(type);
+    var h='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6pt;">';
+    h+='<div style="font-size:13pt;font-weight:700;">'+ed.inspection.title+(isEquipDataAvailable(type)?'':' &nbsp;<span style="font-size:9pt;font-weight:400;color:#999;">('+type+' / 굴착기 기준 적용)</span>')+'</div>';
+    h+='<table style="width:auto;margin-bottom:0;font-size:8pt;">';
+    h+='<tr><td style="border:1pt solid #000;padding:2pt 6pt;">점 검 자</td><td style="border:1pt solid #000;padding:2pt 20pt;font-style:italic;color:#666;">관리감독자, 작업지휘자 등</td></tr>';
+    h+='<tr><td style="border:1pt solid #000;padding:2pt 6pt;">점 검 일</td><td style="border:1pt solid #000;padding:2pt 6pt;">&nbsp;&nbsp;&nbsp;&nbsp;년 &nbsp;&nbsp;월 &nbsp;&nbsp;일</td></tr>';
+    h+='</table></div>';
+
+    h+='<table>';
+    h+='<tr><th class="insp-grp">구분</th><th>점검 항목</th><th class="insp-chk">적정</th><th class="insp-chk">부적정</th><th class="insp-ac">안전조치</th></tr>';
+    ed.inspection.secs.forEach(function(sec,si){
+      sec.rows.forEach(function(row,ri){
+        var st=inspState[inspKey(type,si,ri)];
+        var isOk=!st||st.status==='ok';      /* 미점검 항목은 기본 적정으로 출력 */
+        var isBad=st&&st.status==='bad';
+        var noteTxt=(st&&st.note)?st.note:'';
+        h+='<tr>';
+        if(ri===0)h+='<th class="insp-grp" rowspan="'+sec.rows.length+'" style="white-space:pre-line;font-size:8pt;">'+sec.g+'</th>';
+        h+='<td style="font-size:8pt;white-space:pre-line;">'+row+'</td>';
+        h+='<td class="insp-chk">'+(isOk?'☑':'☐')+'</td><td class="insp-chk">'+(isBad?'☑':'☐')+'</td><td class="insp-ac">'+(noteTxt?val(noteTxt):'&nbsp;')+'</td></tr>';
+      });
+    });
+    h+='</table>';
+    if(isLast){
+      h+='<div class="footer-line">※ 출처 - 고용노동부 건설현장 위험 기계·장비 표준 작업계획서(개정) (2025.05) &nbsp;|&nbsp; 출력일시: '+new Date().toLocaleString('ko-KR')+'</div>';
+    }
+    return h;
+  }
+
+  /* ══════════════════════════════════════════════
+     장비종류별로 완전한 독립 작업계획서 1세트씩 생성
+     ══════════════════════════════════════════════ */
+  var H='';
+  usedTypes.forEach(function(type,ti){
+    var ed=getEquipData(type);
+    var secLift=ed.lifting;
+
+    /* PAGE A: 표지+결재란, 1.작업개요, 2.인원현황, 3.장비제원 */
+    if(ti>0)H+='<div class="page-break"></div>';
+    H+='<div class="outer-box">';
+    H+='<div class="doc-title">'+ed.docTitle+'</div>';
+    H+='<div class="doc-sub">'+ed.docSub+'</div>';
+    H+=buildApproval();
+    H+=buildOverview();
+    H+=buildPersonnelForType(type);
+    H+=buildEquipSpec(type);
+    H+='</div>';
+
+    /* PAGE B: 4.기계장비개요및점검사항 + (인양 가능 장비) 재해유형은 7번으로 이동 */
+    H+='<div class="page-break"></div>';
+    H+='<div class="outer-box">';
+    H+=buildOverviewInspection(type,4);
+    H+=buildGround(5);
+    if(secLift){
+      H+=buildLifting(6);
+    }
+    H+='</div>';
+
+    /* PAGE C: 재해유형별 안전조치 + 운행경로 + 서명 */
+    H+='<div class="page-break"></div>';
+    H+='<div class="outer-box">';
+    var hazardSecNo=secLift?7:6;
+    H+=buildHazards(type,hazardSecNo);
+    var routeSecNo=secLift?8:7;
+    H+=buildRouteAndSign(type,routeSecNo);
+    H+='</div>';
+
+    /* PAGE D: 작업안전 점검표 */
+    H+='<div class="page-break"></div>';
+    H+='<div class="outer-box">';
+    H+=buildInspection(type,ti===usedTypes.length-1);
+    H+='</div>';
+  });
+
+  return H;
+}
+
+
+function printDoc(){
+  var d=loadLocal();
+  document.getElementById('print-area').innerHTML=buildPrintHTML(d);
+  setTimeout(function(){window.print();},150);
+}
+
+/* ══════════════════════════
+   작업계획서 세이브/로드 (수급인 ↔ 도급인 전달용)
+   ══════════════════════════ */
+function collectWorkplanState(){
+  /* STEP1 기본정보 */
+  var step1Fields=['w-proj','w-docno','w-contractor','w-subcon','w-sdate','w-edate','w-stime','w-etime','w-loc','w-wname','w-wdesc'];
+  var step1={};
+  step1Fields.forEach(function(id){step1[id]=gv(id);});
+
+  /* STEP2 장비 행 */
+  var weqRows=getWeqRows();
+
+  /* STEP2 투입인원 (장비별) */
+  var personnelByWeq={};
+  document.querySelectorAll('#weq-row-list div[id^="weq-row-"]').forEach(function(row){
+    var weqN=row.id.replace('weq-row-','');
+    personnelByWeq[weqN]={op:[],guide:[],lead:[]};
+    ['op','guide','lead'].forEach(function(role){
+      getRoleRows(weqN,role).forEach(function(m){personnelByWeq[weqN][role].push(m);});
+    });
+  });
+
+  /* STEP2 지형지반 */
+  var groundFields=['wug1','wug2','wug3','wug4','wug5','wgs1','wgs2','wgs3','wgw1','wgw2','wgf1','wgf2','wgf3','wgf4','wgf5','wac1','wac2','wac3','wac4'];
+  var ground={};
+  groundFields.forEach(function(id){ground[id]=gcb(id);});
+  ['wug1-txt','wug2-txt','wug3-txt','wug4-txt','wug5-txt','w-ground-type','w-ground-note','w-ground-water','w-bearing','w-wire','w-obs'].forEach(function(id){
+    ground[id]=gv(id);
+  });
+
+  /* STEP2 줄걸이/중량물 */
+  var liftingFields=['wjj1','wjj2','wjj3','wjj4','wbj1','wbj2','wbj3','wbj4','wbj5'];
+  var lifting={};
+  liftingFields.forEach(function(id){lifting[id]=gcb(id);});
+  ['w-rope-d','w-safe-load','w-rope-n','w-safe-factor','w-max-load','w-goods-name','w-goods-unit','w-goods-type','w-goods-size','w-goods-shape','w-goods-total','w-goods-height','w-goods-radius','w-goods-qty','w-goods-once',
+   'wjj4-etc-val','wbj5-etc-val'].forEach(function(id){
+    lifting[id]=gv(id);
+  });
+
+  /* STEP3 재해유형 수정값 */
+  var hazardOv=JSON.parse(JSON.stringify(hazardOverride));
+
+  /* STEP3 운행경로 이미지 */
+  var routeImgs=JSON.parse(JSON.stringify(routeImgData));
+
+  /* STEP3 작업순서 */
+  var seqData={};
+  document.querySelectorAll('#seq-wrap .seq-block').forEach(function(bl){
+    var type=bl.dataset.equip||'';
+    if(!type)return;
+    if(!seqData[type])seqData[type]=[];
+    seqData[type].push(getSeqVal(bl));
+  });
+
+  /* STEP3 기타 특별사항 */
+  var special=gv('w-special');
+
+  /* STEP3 점검표 상태 */
+  var inspSt=JSON.parse(JSON.stringify(inspState));
+  var inspDet=JSON.parse(JSON.stringify(inspDetailOpen));
+
+  /* STEP4 서명 (이름 + 이미지) */
+  var signsData={};
+  for(var si=1;si<=5;si++){
+    signsData[si]={name:signs[si].name||'',img:signs[si].img||''};
+  }
+
+  return {
+    version:2,
+    savedAt:new Date().toISOString(),
+    preset:loadLocal(),
+    step1:step1,
+    weqRows:weqRows,
+    personnelByWeq:personnelByWeq,
+    ground:ground,
+    lifting:lifting,
+    hazardOverride:hazardOv,
+    routeImgData:routeImgs,
+    seqData:seqData,
+    special:special,
+    inspState:inspSt,
+    inspDetailOpen:inspDet,
+    signs:signsData
+  };
+}
+
+function saveWorkplanFile(){
+  var state=collectWorkplanState();
+  var biz=loadLocal();
+  var company=(biz&&biz.biz&&biz.biz.name)||gv('w-subcon')||'작업계획서';
+  var counter=getNextSaveCount();
+  var defaultName=company+' 작업계획서 ('+counter.mmdd+'-'+counter.seq+')';
+  /* 파일명 입력 모달 표시 */
+  var modal=document.getElementById('filename-modal');
+  var input=document.getElementById('filename-input');
+  if(modal&&input){
+    input.value='';
+    input.placeholder=defaultName;
+    modal.classList.add('open');
+    input.focus();
+    /* 확인 버튼 */
+    window._pendingSaveState=state;
+    window._pendingDefaultName=defaultName;
+  }
+}
+
+function confirmSaveFilename(){
+  var input=document.getElementById('filename-input');
+  var name=(input?input.value.trim():'')||window._pendingDefaultName||'작업계획서';
+  var filename=name.replace(/\.vcwp$/i,'')+'.vcwp';
+  var state=window._pendingSaveState;
+  if(!state)return;
+  var json=JSON.stringify(state,null,2);
+  var blob=new Blob([json],{type:'application/octet-stream'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download=filename;a.click();
+  URL.revokeObjectURL(url);
+  saveSessionCount=0; // unused, kept for safety
+  closeFilenameModal();
+  toast('저장되었습니다: '+filename);
+  window._pendingSaveState=null;
+}
+
+function closeFilenameModal(){
+  var modal=document.getElementById('filename-modal');
+  if(modal)modal.classList.remove('open');
+}
+
+function loadWorkplanFile(e){
+  var file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      var state=JSON.parse(ev.target.result);
+      if(!state||!state.version){toast('올바른 작업계획서 파일이 아닙니다',true);return;}
+      restoreWorkplanState(state);
+    }catch(err){
+      toast('파일을 읽는 중 오류가 발생했습니다',true);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+function restoreWorkplanState(state){
+  /* 회사 정보 복원 */
+  if(state.preset){saveLocal(state.preset);}
+
+  /* 작업 화면으로 진입 */
+  var d=loadLocal();
+  if(!d){toast('회사 정보 복원에 실패했습니다',true);return;}
+
+  /* fillWork로 기본 초기화 후 순서대로 복원 */
+  showSc('sc-work');
+  fillWork(d);
+
+  /* STEP1 */
+  if(state.step1){
+    Object.keys(state.step1).forEach(function(id){sv(id,state.step1[id]||'');});
+  }
+
+  /* STEP2 장비 */
+  setTimeout(function(){
+    if(state.weqRows&&state.weqRows.length){
+      state.weqRows.forEach(function(eqr){
+        addWeqRow();
+        var n=weqRowCount;
+        /* 선택박스에서 일치하는 장비 찾기 */
+        var sel=document.getElementById('weq-sel-'+n);
+        if(sel){
+          var opts=sel.options;
+          for(var i=0;i<opts.length;i++){
+            if(opts[i].textContent.indexOf(eqr.name)>=0){
+              sel.value=opts[i].value;
+              applyEqToRow(n,opts[i].value);
+              break;
+            }
+          }
+        }
+        /* 투입인원 복원 */
+        if(state.personnelByWeq&&state.personnelByWeq[eqr.weqN||String(n)]){
+          var pers=state.personnelByWeq[eqr.weqN||String(n)];
+          ['op','guide','lead'].forEach(function(role){
+            var roleLabel={op:'운전원',guide:'유도자',lead:'작업지휘자'}[role];
+            (pers[role]||[]).forEach(function(m){
+              addRoleRow(n,role,roleLabel);
+              var rn=(roleRowCount[n+'_'+role]||1);
+              sv('ws-'+n+'-'+role+'-name-'+rn,m.name||'');
+              sv('ws-'+n+'-'+role+'-role-'+rn,m.role||'');
+              sv('ws-'+n+'-'+role+'-lic-'+rn,m.lic||'');
+              sv('ws-'+n+'-'+role+'-org-'+rn,m.org||'');
+              sv('ws-'+n+'-'+role+'-tel-'+rn,m.tel||'');
+              var infoDiv=document.getElementById('ws-'+n+'-'+role+'-info-'+rn);
+              if(infoDiv&&m.name)infoDiv.style.display='block';
+            });
+          });
+        }
+      });
+    }
+
+    /* 지형지반 */
+    if(state.ground){
+      Object.keys(state.ground).forEach(function(id){
+        var el=document.getElementById(id);
+        if(!el)return;
+        if(el.type==='checkbox')el.checked=!!state.ground[id];
+        else el.value=state.ground[id]||'';
+      });
+    }
+
+    /* 줄걸이/중량물 */
+    if(state.lifting){
+      Object.keys(state.lifting).forEach(function(id){
+        var el=document.getElementById(id);
+        if(!el)return;
+        if(el.type==='checkbox'){
+          el.checked=!!state.lifting[id];
+          /* 기타 체크박스면 입력란도 토글 */
+          if(id==='wjj4')toggleEtcInput('wjj4-etc',el.checked);
+          if(id==='wbj5')toggleEtcInput('wbj5-etc',el.checked);
+        }else{
+          el.value=state.lifting[id]||'';
+        }
+      });
+    }
+
+    /* 재해유형 수정값 */
+    if(state.hazardOverride)hazardOverride=state.hazardOverride;
+
+    /* 운행경로 이미지 */
+    if(state.routeImgData)routeImgData=state.routeImgData;
+
+    /* 작업순서 - seqData 저장 (STEP3 진입 시 renderSeqSection이 복원) */
+    if(state.seqData)window._restoredSeqData=state.seqData;
+
+    /* 기타 특별사항 */
+    if(state.special)sv('w-special',state.special);
+
+    /* 점검표 상태 */
+    if(state.inspState)inspState=state.inspState;
+    if(state.inspDetailOpen)inspDetailOpen=state.inspDetailOpen;
+
+    /* 서명 복원 */
+    if(state.signs){
+      for(var si=1;si<=5;si++){
+        var sd=state.signs[si];
+        if(!sd)continue;
+        signs[si]={name:sd.name||'',img:sd.img||''};
+        sv('sgname'+si,sd.name||'');
+        if(sd.img){
+          var btn=document.getElementById('sgbtn'+si);
+          if(btn){btn.classList.add('signed');btn.innerHTML='✅<br>완료';}
+          var mini=document.getElementById('sgcanvas'+si);
+          if(mini){
+            var mctx=mini.getContext('2d');
+            var img=new Image();
+            img.onload=function(cv){return function(im){var mx=cv.getContext('2d');mx.clearRect(0,0,cv.width,cv.height);mx.drawImage(im,0,0,cv.width,cv.height);};}(mini);
+            img.src=sd.img;
+          }
+        }
+      }
+    }
+
+    /* STEP1부터 이어서 작성 */
+    goStep(0);
+    toast('작업계획서를 불러왔습니다. 이어서 작성하거나 바로 PDF 출력하세요 ✓');
+  },200);
+}
+
+
+/* ── window에 모든 함수 명시적 등록 (iframe 샌드박스 onclick 호환) ── */
+window.onStart=onStart;
+window.onPreset=onPreset;
+window.goEdit=goEdit;
+window.showSc=showSc;
+window.obNext=obNext;
+window.obPrev=obPrev;
+window.obFinish=obFinish;
+window.goOb=goOb;
+window.goStep=goStep;
+window.addMember=addMember;
+window.removeMember=removeMember;
+window.tci=tci;
+window.toggleEtcInput=toggleEtcInput;
+window.eqToggle=eqToggle;
+window.weqToggleWithPreset=weqToggleWithPreset;
+window.ugToggle=ugToggle;
+window.addRoleRow=addRoleRow;
+window.applyMemberToRole=applyMemberToRole;
+window.removeSeq=removeSeq;
+window.addSeq=addSeq;
+window.seqStep1=seqStep1;
+window.seqStep2=seqStep2;
+window.seqStep3=seqStep3;
+window.handleRouteImg=handleRouteImg;
+window.clearRouteImg=clearRouteImg;
+window.sv2sign=sv2sign;
+window.openSignModal=openSignModal;
+window.closeSignModal=closeSignModal;
+window.clearSignModal=clearSignModal;
+window.saveSignModal=saveSignModal;
+window.printDoc=printDoc;
+window.saveWorkplanFile=saveWorkplanFile;
+window.loadWorkplanFile=loadWorkplanFile;
+window.confirmSaveFilename=confirmSaveFilename;
+window.closeFilenameModal=closeFilenameModal;
+window.addEquipment=addEquipment;
+window.removeEquipment=removeEquipment;
+window.eqInsToggle=eqInsToggle;
+window.addWeqRow=addWeqRow;
+window.applyEqToRow=applyEqToRow;
+window.insToggle=insToggle;
+window.renderHazardSection=renderHazardSection;
+window.renderRouteSection=renderRouteSection;
+window.renderSeqSection=renderSeqSection;
+window.setHazardNote=setHazardNote;
+window.inspBulkCheck=inspBulkCheck;
+window.toggleInspDetail=toggleInspDetail;
+window.setInspStatus=setInspStatus;
+window.setInspNote=setInspNote;
+window.renderInspChecklist=renderInspChecklist;
+
+var _d=loadLocal();updateMeta(_d);
+</script>
+</body>
+</html>
