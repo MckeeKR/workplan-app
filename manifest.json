@@ -1,11 +1,12 @@
 {
-  "name": "차량계 건설기계 작업계획서",
+  "name": "K-water 차량계 건설기계 작업계획서",
   "short_name": "작업계획서",
-  "description": "차량계 건설기계 작업계획서 - 안전보건규칙 제38조",
-  "start_url": "/",
+  "description": "한국수자원공사 차량계 건설기계 작업계획서 - 안전보건규칙 제38조",
+  "start_url": "/workplan-app/",
+  "scope": "/workplan-app/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#3B6D11",
+  "background_color": "#EFF6FB",
+  "theme_color": "#005596",
   "orientation": "portrait",
   "lang": "ko",
   "icons": [
